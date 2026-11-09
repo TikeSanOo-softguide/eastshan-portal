@@ -9,6 +9,7 @@ use Tests\TestCase;
 class LocaleTest extends TestCase
 {
     use RefreshDatabase;
+
     public function test_root_renders_the_default_locale_without_a_prefix(): void
     {
         $this->get('/')
@@ -23,14 +24,20 @@ class LocaleTest extends TestCase
         $this->withSession(['locale' => 'zh'])
             ->withCookie('locale', 'en')
             ->get('/')
-            ->assertRedirect('/zh');
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Public/Home')
+                ->where('locale', 'zh'));
     }
 
     public function test_root_uses_the_locale_cookie_when_the_session_is_empty(): void
     {
         $this->withCookie('locale', 'en')
             ->get('/')
-            ->assertRedirect('/en');
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Public/Home')
+                ->where('locale', 'en'));
     }
 
     public function test_root_ignores_an_unknown_saved_locale(): void
@@ -43,15 +50,18 @@ class LocaleTest extends TestCase
                 ->where('locale', 'my'));
     }
 
-    public function test_prefixed_home_shares_the_locale_and_stores_it(): void
+    public function test_legacy_locale_home_redirects_and_stores_locale(): void
     {
         $this->get('/zh')
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Public/Home')
-                ->where('locale', 'zh')
-                ->where('locales', ['en', 'my', 'zh']))
+            ->assertRedirect('/')
             ->assertCookie('locale', 'zh');
+    }
+
+    public function test_legacy_prefixed_path_redirects_to_clean_url(): void
+    {
+        $this->get('/en/news')
+            ->assertRedirect('/news')
+            ->assertCookie('locale', 'en');
     }
 
     public function test_unknown_locale_prefix_is_not_found(): void

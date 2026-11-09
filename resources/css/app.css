@@ -77,36 +77,61 @@ html[lang='zh-CN'] {
 
 @layer components {
     .admin-input {
-        @apply min-h-11 w-full rounded-lg border-border bg-surface px-3 text-sm text-text placeholder:text-muted focus:border-navy-500 focus:ring-navy-500 dark:focus:border-navy-400 dark:focus:ring-navy-400;
+        @apply min-h-11 w-full rounded-control border-border bg-surface px-3 text-body text-text placeholder:text-muted transition duration-fast ease-standard focus:border-focus focus:ring-focus;
     }
 
     .admin-label {
-        @apply block text-sm font-medium text-text;
+        @apply block text-label font-medium text-text;
+    }
+
+    .admin-helper {
+        @apply mt-1 block text-helper text-muted;
+    }
+
+    .admin-error {
+        @apply mt-1 block text-helper text-danger;
     }
 
     .admin-button-primary,
     .admin-button-secondary,
     .admin-button-danger {
-        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60;
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-4 text-body font-semibold transition duration-fast ease-standard focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60;
     }
 
     .admin-button-primary {
-        @apply bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-600 dark:hover:bg-navy-500;
+        @apply bg-primary text-on-primary hover:bg-primary-hover;
     }
 
     .admin-button-secondary {
-        @apply border border-border bg-surface text-text hover:bg-bg;
+        @apply border border-border bg-surface text-text hover:bg-surface-muted;
     }
 
     .admin-button-danger {
-        @apply bg-red-700 text-white hover:bg-red-800 dark:bg-red-600 dark:hover:bg-red-500;
+        @apply bg-danger text-white hover:bg-danger-hover;
     }
 
     .admin-icon-button {
-        @apply inline-flex size-11 items-center justify-center rounded-lg border border-border bg-surface text-muted transition hover:bg-bg hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+        @apply inline-flex size-11 items-center justify-center rounded-control border border-border bg-surface text-muted transition duration-fast ease-standard hover:bg-surface-muted hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
     }
 
     .admin-panel {
-        @apply rounded-xl border border-border bg-surface p-5 shadow-sm;
+        @apply rounded-card border border-border bg-surface p-5 shadow-card;
+    }
+
+    .admin-badge {
+        @apply inline-flex items-center rounded-pill px-2 py-1 text-caption font-medium;
+    }
+
+    .admin-badge-success {
+        background-color: rgb(var(--success) / 0.12);
+        color: rgb(var(--success));
+    }
+
+    .admin-badge-neutral {
+        @apply bg-surface-muted text-muted;
+    }
+
+    .admin-row-action {
+        @apply inline-flex min-h-9 items-center gap-1 rounded-control px-2 text-body text-primary transition duration-fast ease-standard hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
     }
 }

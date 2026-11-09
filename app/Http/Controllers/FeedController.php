@@ -13,20 +13,15 @@ class FeedController extends Controller
     public function __invoke(Request $request): Response
     {
         $supported = config('locales.supported', ['en', 'my', 'zh']);
-        $locale = $request->route('locale');
-        $locale = is_string($locale) && in_array($locale, $supported, true)
-            ? $locale
-            : app()->getLocale();
+        $locale = app()->getLocale();
 
         abort_unless(in_array($locale, $supported, true), 404);
-
-        app()->setLocale($locale);
 
         $news = NewsItem::query()->published()->ordered()->limit(30)->get();
         $articles = Article::query()->published()->with('author:id,name')->ordered()->limit(20)->get();
 
-        $channelLink = LocaleUrl::url('/', $locale);
-        $feedLink = LocaleUrl::url('/feed.xml', $locale);
+        $channelLink = LocaleUrl::url('/');
+        $feedLink = LocaleUrl::url('/feed.xml');
 
         $xml = view('feeds.rss', [
             'locale' => $locale,

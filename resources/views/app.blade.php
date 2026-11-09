@@ -10,10 +10,13 @@
             (() => {
                 const admin = /^\/mongla\/admin(?:\/|$)/.test(location.pathname);
                 if (!admin) {
+                    document.documentElement.classList.remove('admin-theme');
                     document.documentElement.classList.add('light');
                     document.documentElement.dataset.theme = 'light';
                     return;
                 }
+
+                document.documentElement.classList.add('admin-theme');
 
                 try {
                     const preference = localStorage.getItem('eastshan-theme');

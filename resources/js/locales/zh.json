@@ -283,7 +283,13 @@
         "searchLabel": "搜索",
         "typeLabel": "类型",
         "allTypes": "全部类型",
-        "apply": "应用",
+        "apply": "搜索",
+        "clearFilters": "清除筛选",
+        "resultsCount": "共 {{count}} 个机构",
+        "leadersCount": "{{count}} 位负责人",
+        "unitsCount": "{{count}} 个下属单位",
+        "viewProfile": "查看",
+        "noAddress": "暂无地址",
         "emptyTitle": "未找到机构",
         "emptyBody": "请换个关键词，或清除类型筛选。",
         "subDepartments": "下属部门",
@@ -413,7 +419,17 @@
             "contentPages": "内容页面",
             "infrastructure": "基础设施",
             "news": "新闻",
-            "articles": "文章"
+            "articles": "文章",
+            "organization": "组织",
+            "publishing": "发布"
+        },
+        "crumb": {
+            "create": "新建",
+            "edit": "编辑"
+        },
+        "notifications": {
+            "title": "通知",
+            "empty": "暂无通知。"
         },
         "sidebar": {
             "navigation": "管理导航",
@@ -421,7 +437,8 @@
         },
         "topbar": {
             "search": "搜索管理内容",
-            "userMenu": "打开用户菜单"
+            "userMenu": "打开用户菜单",
+            "notifications": "通知"
         },
         "theme": {
             "label": "主题",
@@ -567,6 +584,34 @@
         "phone": "+95 1 000 0000",
         "email": "contact@example.com",
         "copyright": "© {{year}} 东山门户。示例网站。"
+    },
+    "gallery": {
+        "metaTitle": "图库",
+        "metaDescription": "东山门户演示用的照片图库。",
+        "eyebrow": "照片",
+        "title": "图库",
+        "lead": "采用 Official White House 图库样例照片的现代网格布局，仅供版式预览。",
+        "collectionsLabel": "合集",
+        "resultsCount": "共 {{count}} 张照片",
+        "close": "关闭",
+        "credit": "Official White House Photo",
+        "collections": {
+            "all": "全部",
+            "events": "活动",
+            "visits": "出行"
+        },
+        "items": [
+            { "title": "椭圆形办公室签署" },
+            { "title": "宴会厅钢梁仪式" },
+            { "title": "林肯纪念堂讲话" },
+            { "title": "空军一号抵达" },
+            { "title": "海军陆战队一号起飞" },
+            { "title": "椭圆形办公室会见" },
+            { "title": "红厅采访" },
+            { "title": "白宫万圣节" },
+            { "title": "安德鲁斯基地出发" },
+            { "title": "登上空军一号" }
+        ]
     },
     "news": {
         "metaTitle": "每日新闻",

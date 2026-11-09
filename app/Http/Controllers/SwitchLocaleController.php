@@ -11,7 +11,6 @@ class SwitchLocaleController extends Controller
     public function __invoke(Request $request, string $locale): RedirectResponse
     {
         $supported = config('locales.supported', ['en', 'my', 'zh']);
-        $default = config('locales.default', 'my');
 
         abort_unless(in_array($locale, $supported, true), 404);
 
@@ -39,12 +38,6 @@ class SwitchLocaleController extends Controller
             $path = '/';
         }
 
-        if ($locale === $default) {
-            return redirect($path.$query);
-        }
-
-        $prefixed = $path === '/' ? '/'.$locale : '/'.$locale.$path;
-
-        return redirect($prefixed.$query);
+        return redirect($path.$query);
     }
 }

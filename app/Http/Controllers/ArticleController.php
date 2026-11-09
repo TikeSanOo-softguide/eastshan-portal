@@ -5,9 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ArticleCategory;
 use App\Http\Resources\ArticleResource;
 use App\Http\Resources\ArticleSummaryResource;
-use App\Http\Resources\PaginatedResource;
 use App\Models\Article;
-use App\Support\PublicCache;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -24,32 +22,10 @@ class ArticleController extends Controller
             throw new NotFoundHttpException;
         }
 
-        $page = max(1, (int) $request->integer('page', 1));
-
-        return Inertia::render('Public/Articles/Index', PublicCache::remember(
-            'articles.'.$resolved->value.'.'.$page,
-            function () use ($resolved) {
-                $paginator = Article::query()
-                    ->published()
-                    ->with(['author:id,name'])
-                    ->where('category', $resolved)
-                    ->ordered()
-                    ->paginate(12)
-                    ->withQueryString();
-
-                return [
-                    'category' => $resolved->value,
-                    'categories' => collect(ArticleCategory::cases())
-                        ->map(fn (ArticleCategory $case) => [
-                            'value' => $case->value,
-                            'label_key' => 'articles.categories.'.$case->value,
-                            'href' => '/articles/'.$case->value,
-                        ])
-                        ->values(),
-                    'articles' => PaginatedResource::make($paginator, ArticleSummaryResource::class),
-                ];
-            }
-        ));
+        // Temporary preview: same Daily News sample cards as /news.
+        return Inertia::render('Public/Articles/Index', [
+            'category' => $resolved->value,
+        ]);
     }
 
     public function show(Request $request): Response
@@ -84,14 +60,12 @@ class ArticleController extends Controller
         ]);
     }
 
-    private function resolveCategory(?string $category): ?ArticleCategory
+    private function resolveCategory(mixed $category): ?ArticleCategory
     {
-        return match ($category) {
-            null, '' => null,
-            'knowledge' => ArticleCategory::Knowledge,
-            'literary' => ArticleCategory::Literary,
-            'news' => ArticleCategory::News,
-            default => ArticleCategory::tryFrom($category),
-        };
+        if (! is_string($category) || $category === '') {
+            return null;
+        }
+
+        return ArticleCategory::tryFrom($category);
     }
 }

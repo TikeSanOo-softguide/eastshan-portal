@@ -4,21 +4,18 @@ namespace App\Support;
 
 class LocaleUrl
 {
+    /**
+     * Public URLs are locale-agnostic; language lives in session/cookie.
+     */
     public static function path(string $path = '/', ?string $locale = null): string
     {
-        $locale = $locale ?: app()->getLocale();
-        $default = config('locales.default', 'my');
         $path = '/'.ltrim($path, '/');
 
         if ($path !== '/') {
             $path = rtrim($path, '/') ?: '/';
         }
 
-        if (! is_string($locale) || $locale === '' || $locale === $default) {
-            return $path;
-        }
-
-        return $path === '/' ? '/'.$locale : '/'.$locale.$path;
+        return $path;
     }
 
     public static function url(string $path = '/', ?string $locale = null): string

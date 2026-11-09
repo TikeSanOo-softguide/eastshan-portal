@@ -4,6 +4,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FeedController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InfrastructureController;
 use App\Http\Controllers\InstitutionController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SwitchLocaleController;
 use App\Http\Middleware\EnsureAdminAccess;
 use App\Http\Middleware\SetAdminLocale;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -30,138 +32,94 @@ Route::get('/{locale}/admin/{path?}', function (string $locale, ?string $path = 
     return redirect('/'.config('locales.admin_prefix').'/admin'.$suffix);
 })->where(['locale' => 'en|my|zh', 'path' => '.*']);
 
-$registerPublic = function (bool $named) {
-    $registerPublicNames = $named;
+Route::get('/', HomeController::class)->name('home');
 
-    $as = function ($route, ?string $name) use ($registerPublicNames) {
-        if ($registerPublicNames && $name) {
-            $route->name($name);
-        }
+if (app()->environment('local')) {
+    Route::get('/style-guide', function () {
+        return Inertia::render('Public/StyleGuide');
+    })->name('style-guide');
+}
 
-        return $route;
-    };
+Route::get('/institutions', [InstitutionController::class, 'index'])->name('institutions.index');
+Route::get('/institutions/{slug}', [InstitutionController::class, 'show'])
+    ->where('slug', '[A-Za-z0-9\-]+')
+    ->name('institutions.show');
 
-    $as(Route::get('/', HomeController::class), 'home');
+Route::get('/leadership', LeadershipController::class)->name('leadership.index');
 
-    if (app()->environment('local')) {
-        $as(Route::get('/style-guide', function () {
-            return Inertia::render('Public/StyleGuide');
-        }), 'style-guide');
-    }
+Route::get('/about/{section}', [AboutController::class, 'show'])
+    ->whereIn('section', ['history', 'socio-economy', 'religion', 'customs', 'heritage'])
+    ->name('about.show');
+Route::get('/heritage', [AboutController::class, 'show'])
+    ->defaults('section', 'heritage')
+    ->name('heritage.show');
 
-    $as(Route::get('/institutions', [InstitutionController::class, 'index']), 'institutions.index');
-    $as(
-        Route::get('/institutions/{slug}', [InstitutionController::class, 'show'])
-            ->where('slug', '[A-Za-z0-9\-]+'),
-        'institutions.show',
-    );
+Route::get('/infrastructure', InfrastructureController::class)->name('infrastructure.index');
+Route::get('/infrastructure/{category}', InfrastructureController::class)
+    ->whereIn('category', ['education', 'health', 'electricity', 'roads-bridges'])
+    ->name('infrastructure.category');
 
-    $as(Route::get('/leadership', LeadershipController::class), 'leadership.index');
+Route::get('/news', [NewsController::class, 'index'])->name('news.index');
+Route::get('/gallery', GalleryController::class)->name('gallery.index');
 
-    $as(
-        Route::get('/about/{section}', [AboutController::class, 'show'])
-            ->whereIn('section', ['history', 'socio-economy', 'religion', 'customs', 'heritage']),
-        'about.show',
-    );
-    $as(
-        Route::get('/heritage', [AboutController::class, 'show'])->defaults('section', 'heritage'),
-        'heritage.show',
-    );
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+Route::get('/articles/{category}', [ArticleController::class, 'index'])
+    ->whereIn('category', ['knowledge', 'literary', 'news'])
+    ->name('articles.category');
+Route::get('/articles/{category}/{slug}', [ArticleController::class, 'show'])
+    ->whereIn('category', ['knowledge', 'literary', 'news'])
+    ->where('slug', '[A-Za-z0-9\-]+')
+    ->name('articles.show');
 
-    $as(Route::get('/infrastructure', InfrastructureController::class), 'infrastructure.index');
-    $as(
-        Route::get('/infrastructure/{category}', InfrastructureController::class)
-            ->whereIn('category', ['education', 'health', 'electricity', 'roads-bridges']),
-        'infrastructure.category',
-    );
+Route::get('/search', SearchController::class)->name('search.index');
+Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact.store');
+Route::get('/feed.xml', FeedController::class)->name('feed.rss');
 
-    $as(Route::get('/news', [NewsController::class, 'index']), 'news.index');
+$stubPages = collect(config('public_pages'))
+    ->except([
+        'institutions',
+        'leadership',
+        'about/history',
+        'about/socio-economy',
+        'about/religion',
+        'about/customs',
+        'heritage',
+        'infrastructure/education',
+        'infrastructure/health',
+        'infrastructure/electricity',
+        'infrastructure/roads-bridges',
+        'news',
+        'gallery',
+        'articles/knowledge',
+        'articles/literary',
+        'articles/news',
+        'search',
+        'contact',
+    ]);
 
-    $as(Route::get('/articles', [ArticleController::class, 'index']), 'articles.index');
-    $as(
-        Route::get('/articles/{category}', [ArticleController::class, 'index'])
-            ->whereIn('category', ['knowledge', 'literary', 'news']),
-        'articles.category',
-    );
-    $as(
-        Route::get('/articles/{category}/{slug}', [ArticleController::class, 'show'])
-            ->whereIn('category', ['knowledge', 'literary', 'news'])
-            ->where('slug', '[A-Za-z0-9\-]+'),
-        'articles.show',
-    );
-
-    $as(Route::get('/search', SearchController::class), 'search.index');
-    $as(Route::get('/contact', [ContactController::class, 'create']), 'contact.create');
-    $as(
-        Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1'),
-        'contact.store',
-    );
-    $as(Route::get('/feed.xml', FeedController::class), 'feed.rss');
-
-    $stubPages = collect(config('public_pages'))
-        ->except([
-            'institutions',
-            'leadership',
-            'about/history',
-            'about/socio-economy',
-            'about/religion',
-            'about/customs',
-            'heritage',
-            'infrastructure/education',
-            'infrastructure/health',
-            'infrastructure/electricity',
-            'infrastructure/roads-bridges',
-            'news',
-            'articles/knowledge',
-            'articles/literary',
-            'articles/news',
-            'search',
-            'contact',
+foreach ($stubPages as $path => $titleKey) {
+    Route::get('/'.$path, function () use ($titleKey) {
+        return Inertia::render('Public/Section', [
+            'titleKey' => $titleKey,
+            'query' => request()->string('q')->toString(),
         ]);
-
-    foreach ($stubPages as $path => $titleKey) {
-        Route::get('/'.$path, function () use ($titleKey) {
-            return Inertia::render('Public/Section', [
-                'titleKey' => $titleKey,
-                'query' => request()->string('q')->toString(),
-            ]);
-        });
-    }
-
-    $as(
-        Route::get('/dashboard', function () {
-            return redirect('/'.config('locales.admin_prefix').'/admin');
-        })->middleware(['auth', 'verified']),
-        'dashboard',
-    );
-
-    Route::middleware('auth')->group(function () use ($as) {
-        $as(Route::get('/profile', [ProfileController::class, 'edit']), 'profile.edit');
-        $as(Route::patch('/profile', [ProfileController::class, 'update']), 'profile.update');
-        $as(Route::delete('/profile', [ProfileController::class, 'destroy']), 'profile.destroy');
     });
+}
 
-    require __DIR__.'/auth.php';
-};
+Route::get('/dashboard', function () {
+    return redirect('/'.config('locales.admin_prefix').'/admin');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::group([], function () use ($registerPublic) {
-    $registerPublic(true);
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::prefix('{locale}')
-    ->where(['locale' => 'en|zh'])
-    ->group(function () use ($registerPublic) {
-        $registerPublic(false);
-    });
-
-Route::prefix('my')->group(function () {
-    Route::get('/{path?}', function (?string $path = null) {
-        $target = '/'.ltrim((string) $path, '/');
-        $query = request()->getQueryString();
-
-        return redirect($target.($query ? '?'.$query : ''), 301);
-    })->where('path', '.*');
-});
+require __DIR__.'/auth.php';
 
 Route::middleware(['auth', 'verified', SetAdminLocale::class, EnsureAdminAccess::class])
     ->prefix(config('locales.admin_prefix').'/admin')
@@ -173,3 +131,28 @@ Route::get('/admin/{path?}', function (?string $path = null) {
 
     return redirect('/'.config('locales.admin_prefix').'/admin'.$suffix);
 })->where('path', '.*');
+
+/*
+| Legacy locale-prefixed URLs (/en/news, /zh, /my/contact) redirect to clean paths.
+| Locale from the prefix is stored so language still applies after the redirect.
+*/
+Route::get('/{locale}/{path?}', function (string $locale, ?string $path = null) {
+    abort_unless(in_array($locale, config('locales.supported', ['en', 'my', 'zh']), true), 404);
+
+    request()->session()->put('locale', $locale);
+
+    Cookie::queue(Cookie::make(
+        config('locales.cookie'),
+        $locale,
+        60 * 24 * 365,
+    ));
+
+    $target = '/'.ltrim((string) $path, '/');
+    if ($target === '/') {
+        $target = '/';
+    }
+
+    $query = request()->getQueryString();
+
+    return redirect($target.($query ? '?'.$query : ''), 301);
+})->where(['locale' => 'en|my|zh', 'path' => '.*']);

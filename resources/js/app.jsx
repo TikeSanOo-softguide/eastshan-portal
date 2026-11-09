@@ -1,3 +1,4 @@
+import '../css/admin-tokens.css';
 import '../css/app.css';
 import './bootstrap';
 import './lib/i18n';

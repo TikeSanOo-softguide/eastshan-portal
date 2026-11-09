@@ -28,17 +28,17 @@ export default function RichTextEditor({ value = '', onChange, label, error }) {
     return (
         <div>
             <span className="admin-label">{label}</span>
-            <div className="mt-1 overflow-hidden rounded-lg border border-border bg-surface focus-within:ring-2 focus-within:ring-navy-500">
-                <div className="flex flex-wrap gap-1 border-b border-border bg-bg p-2">
+            <div className="mt-1 overflow-hidden rounded-control border border-border bg-surface focus-within:ring-2 focus-within:ring-focus">
+                <div className="flex flex-wrap gap-1 border-b border-border bg-surface-muted p-2">
                     {controls.map(([Icon, action, active], index) => (
-                        <button key={index} type="button" onClick={action} className={`rounded p-2 ${active ? 'bg-navy-900 text-white dark:bg-navy-600' : 'text-muted hover:bg-surface hover:text-text'}`}>
+                        <button key={index} type="button" onClick={action} className={`rounded-control p-2 transition duration-fast ease-standard ${active ? 'bg-primary text-on-primary' : 'text-muted hover:bg-surface hover:text-text'}`}>
                             <Icon className="size-4" />
                         </button>
                     ))}
                 </div>
                 <EditorContent editor={editor} />
             </div>
-            {error ? <p className="mt-1 text-sm text-red-600 dark:text-red-400">{error}</p> : null}
+            {error ? <p className="admin-error">{error}</p> : null}
         </div>
     );
 }

@@ -9,19 +9,19 @@ class PublicPagesTest extends TestCase
 {
     public function test_contact_page_accepts_a_sample_message(): void
     {
-        $this->get('/en/contact')
+        $this->get('/contact')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('Public/Contact/Index'));
 
-        $this->post('/en/contact', [
+        $this->post('/contact', [
             'name' => 'Sample Sender',
             'email' => 'sender@example.com',
             'message' => 'Sample note for the preview form.',
-        ])->assertRedirect('/en/contact');
+        ])->assertRedirect('/contact');
     }
 
     public function test_unknown_public_path_is_not_found(): void
     {
-        $this->get('/en/not-a-page')->assertNotFound();
+        $this->get('/not-a-page')->assertNotFound();
     }
 }

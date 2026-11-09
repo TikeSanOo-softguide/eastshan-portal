@@ -15,7 +15,7 @@ class HomePageTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->get('/en')
+        $this->get('/')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/Home')

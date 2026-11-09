@@ -16,10 +16,10 @@ export default function ConfirmDialog({ open, title, body, confirmLabel, onConfi
     if (!open) return null;
 
     return (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/70 p-4" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-            <div className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-2xl" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
-                <h2 id="confirm-title" className="text-lg font-semibold text-text">{title ?? t('admin.confirm.title')}</h2>
-                <p className="mt-2 text-sm text-muted">{body ?? t('admin.confirm.body')}</p>
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-sidebar/70 p-4" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+            <div className="w-full max-w-md rounded-card border border-border bg-surface p-6 shadow-overlay" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+                <h2 id="confirm-title" className="text-heading-2 font-semibold text-text">{title ?? t('admin.confirm.title')}</h2>
+                <p className="mt-2 text-body text-muted">{body ?? t('admin.confirm.body')}</p>
                 <div className="mt-6 flex justify-end gap-3">
                     <button ref={cancelRef} type="button" onClick={onClose} className="admin-button-secondary">{t('common.cancel')}</button>
                     <button type="button" disabled={busy} onClick={onConfirm} className="admin-button-danger">

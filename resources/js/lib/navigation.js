@@ -64,15 +64,9 @@ export const searchHref = '/search';
 
 export const adminPrefix = '/mongla';
 
+/** Public URLs stay locale-free; language is session/cookie based. */
 export function localizedHref(locale, href) {
-    const path = href.startsWith('/') ? href : `/${href}`;
-    const defaultLocale = 'my';
-
-    if (!locale || locale === defaultLocale) {
-        return path;
-    }
-
-    return path === '/' ? `/${locale}` : `/${locale}${path}`;
+    return href.startsWith('/') ? href : `/${href}`;
 }
 
 export function adminHref(href) {

@@ -1,0 +1,90 @@
+/*
+ * Eastshan admin design tokens.
+ *
+ * Light values are the approved brand set. They apply only while
+ * html.admin-theme is present, which theme.js and the root blade
+ * script set on /mongla/admin. Public pages keep the :root palette.
+ *
+ * Channel format is "R G B" so Tailwind can add alpha:
+ * rgb(var(--primary) / <alpha-value>)
+ */
+
+:root {
+    --surface-muted: 248 250 250;
+    --success: 22 163 106;
+    --warning: 233 154 39;
+    --danger: 220 69 69;
+    --danger-hover: 195 59 59;
+    --info: 57 120 213;
+    --primary-hover: 33 71 76;
+    --focus: 23 50 54;
+    --sidebar: 23 50 54;
+    --sidebar-muted: 186 201 201;
+    --icon-sm: 1rem;
+    --icon-md: 1.25rem;
+    --icon-lg: 1.5rem;
+    --radius-control: 0.5rem;
+    --radius-card: 0.75rem;
+    --radius-pill: 9999px;
+    --shadow-card: 0 1px 2px rgb(23 37 37 / 0.05);
+    --shadow-popover: 0 8px 24px rgb(23 37 37 / 0.08);
+    --shadow-overlay: 0 16px 40px rgb(23 37 37 / 0.16);
+    --duration-fast: 120ms;
+    --duration-base: 200ms;
+    --duration-slow: 320ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-enter: cubic-bezier(0, 0, 0, 1);
+    --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+html.admin-theme {
+    color-scheme: light;
+    accent-color: #173236;
+    --bg: 245 247 248;
+    --surface: 255 255 255;
+    --surface-muted: 248 250 250;
+    --text: 23 37 37;
+    --muted: 104 119 119;
+    --border: 229 233 233;
+    --primary: 23 50 54;
+    --primary-hover: 33 71 76;
+    --on-primary: 255 255 255;
+    --accent: 23 50 54;
+    --focus: 23 50 54;
+    --sidebar: 23 50 54;
+    --sidebar-muted: 186 201 201;
+    --success: 22 163 106;
+    --warning: 233 154 39;
+    --danger: 220 69 69;
+    --danger-hover: 195 59 59;
+    --info: 57 120 213;
+    --shadow-card: 0 1px 2px rgb(23 37 37 / 0.05);
+    --shadow-popover: 0 8px 24px rgb(23 37 37 / 0.08);
+    --shadow-overlay: 0 16px 40px rgb(23 37 37 / 0.16);
+}
+
+html.admin-theme.dark {
+    color-scheme: dark;
+    accent-color: #7eb8be;
+    --bg: 14 23 24;
+    --surface: 23 33 34;
+    --surface-muted: 30 42 44;
+    --text: 244 247 247;
+    --muted: 159 176 176;
+    --border: 44 60 62;
+    --primary: 42 106 114;
+    --primary-hover: 52 128 136;
+    --on-primary: 255 255 255;
+    --accent: 126 184 190;
+    --focus: 126 184 190;
+    --sidebar: 10 18 19;
+    --sidebar-muted: 168 184 184;
+    --success: 60 187 132;
+    --warning: 232 168 74;
+    --danger: 229 107 107;
+    --danger-hover: 240 138 138;
+    --info: 107 155 224;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.28);
+    --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.36);
+    --shadow-overlay: 0 16px 40px rgb(0 0 0 / 0.48);
+}

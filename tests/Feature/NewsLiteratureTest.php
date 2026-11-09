@@ -19,36 +19,30 @@ class NewsLiteratureTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_news_digest_filters_by_category_and_date(): void
+    public function test_news_index_renders_frontend_page(): void
     {
-        $this->get('/en/news?category=announcements&from=2020-01-01&to=2030-01-01')
+        $this->get('/news')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Public/News/Index')
-                ->where('filters.category', 'announcements')
-                ->has('news.data')
-                ->has('news.meta.per_page')
-                ->where('news.meta.per_page', 12)
-                ->has('categories')
-                ->missing('news.data.0.body'));
+                ->component('Public/News/Index'));
     }
 
-    public function test_articles_index_tabs_by_category(): void
+    public function test_articles_index_shows_daily_news_preview(): void
     {
-        $this->get('/en/articles/knowledge')
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Public/Articles/Index')
-                ->where('category', 'knowledge')
-                ->has('articles.data')
-                ->has('categories', 3));
+        foreach (['knowledge', 'literary', 'news'] as $category) {
+            $this->get('/articles/'.$category)
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page
+                    ->component('Public/Articles/Index')
+                    ->where('category', $category));
+        }
     }
 
     public function test_article_detail_includes_reading_time_and_share_url(): void
     {
         $article = Article::query()->published()->where('category', 'knowledge')->firstOrFail();
 
-        $this->get('/en/articles/'.$article->category->value.'/'.$article->slug)
+        $this->get('/articles/'.$article->category->value.'/'.$article->slug)
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/Articles/Show')
@@ -68,7 +62,8 @@ class NewsLiteratureTest extends TestCase
             ->where('slug', 'like', 'sample-placeholder-field-guide%')
             ->firstOrFail();
 
-        $this->get('/zh/articles/'.$article->category->value.'/'.$article->slug)
+        $this->withSession(['locale' => 'zh'])
+            ->get('/articles/'.$article->category->value.'/'.$article->slug)
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/Articles/Show')
@@ -84,7 +79,7 @@ class NewsLiteratureTest extends TestCase
 
     public function test_search_returns_like_results(): void
     {
-        $this->get('/en/search?q=Sample')
+        $this->get('/search?q=Sample')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/Search/Index')

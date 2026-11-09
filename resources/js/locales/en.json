@@ -283,7 +283,13 @@
         "searchLabel": "Search",
         "typeLabel": "Type",
         "allTypes": "All types",
-        "apply": "Apply",
+        "apply": "Search",
+        "clearFilters": "Clear filters",
+        "resultsCount": "{{count}} institutions",
+        "leadersCount": "{{count}} leaders",
+        "unitsCount": "{{count}} units",
+        "viewProfile": "View",
+        "noAddress": "Address not listed",
         "emptyTitle": "No institutions found",
         "emptyBody": "Try another search term or clear the type filter.",
         "subDepartments": "Sub-departments",
@@ -413,7 +419,17 @@
             "contentPages": "Content pages",
             "infrastructure": "Infrastructure",
             "news": "News",
-            "articles": "Articles"
+            "articles": "Articles",
+            "organization": "Organization",
+            "publishing": "Publishing"
+        },
+        "crumb": {
+            "create": "Create",
+            "edit": "Edit"
+        },
+        "notifications": {
+            "title": "Notifications",
+            "empty": "No new notifications."
         },
         "sidebar": {
             "navigation": "Admin navigation",
@@ -421,7 +437,8 @@
         },
         "topbar": {
             "search": "Search admin content",
-            "userMenu": "Open user menu"
+            "userMenu": "Open user menu",
+            "notifications": "Notifications"
         },
         "theme": {
             "label": "Theme",
@@ -567,6 +584,34 @@
         "phone": "+95 1 000 0000",
         "email": "contact@example.com",
         "copyright": "© {{year}} Eastshan Portal. Sample site."
+    },
+    "gallery": {
+        "metaTitle": "Gallery",
+        "metaDescription": "Sample photo gallery for the Eastshan portal preview.",
+        "eyebrow": "Photos",
+        "title": "Gallery",
+        "lead": "A modern photo grid using sample Official White House gallery images for layout review.",
+        "collectionsLabel": "Collections",
+        "resultsCount": "{{count}} photos",
+        "close": "Close",
+        "credit": "Official White House Photo",
+        "collections": {
+            "all": "All",
+            "events": "Events",
+            "visits": "Visits"
+        },
+        "items": [
+            { "title": "Oval Office signing" },
+            { "title": "Ballroom steel ceremony" },
+            { "title": "Lincoln Memorial remarks" },
+            { "title": "Air Force One arrival" },
+            { "title": "Marine One departure" },
+            { "title": "Oval Office meeting" },
+            { "title": "Red Room interview" },
+            { "title": "Halloween at the White House" },
+            { "title": "Joint Base Andrews departure" },
+            { "title": "Boarding Air Force One" }
+        ]
     },
     "news": {
         "metaTitle": "Daily News",

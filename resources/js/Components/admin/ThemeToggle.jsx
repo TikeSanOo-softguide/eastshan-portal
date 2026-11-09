@@ -10,7 +10,7 @@ export default function ThemeToggle() {
     const { preference, setTheme } = useTheme();
 
     return (
-        <div className="flex rounded-lg border border-border bg-bg p-1" aria-label={t('admin.theme.label')}>
+        <div className="flex rounded-control border border-border bg-surface-muted p-1" aria-label={t('admin.theme.label')}>
             {THEME_OPTIONS.map((option) => {
                 const Icon = icons[option];
                 return (
@@ -21,9 +21,9 @@ export default function ThemeToggle() {
                         aria-label={t(`admin.theme.${option}`)}
                         aria-pressed={preference === option}
                         onClick={() => setTheme(option)}
-                        className={`inline-flex size-9 items-center justify-center rounded-md transition ${
+                        className={`inline-flex size-9 items-center justify-center rounded-control transition duration-fast ease-standard ${
                             preference === option
-                                ? 'bg-navy-900 text-white dark:bg-navy-600'
+                                ? 'bg-primary text-on-primary'
                                 : 'text-muted hover:bg-surface hover:text-text'
                         }`}
                     >

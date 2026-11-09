@@ -33,11 +33,14 @@ export function applyThemeClass(preference = getStoredTheme(), pathname) {
     root.classList.remove('light', 'dark');
 
     if (!isAdminPath(pathname)) {
+        root.classList.remove('admin-theme');
         root.classList.add('light');
         root.dataset.theme = 'light';
 
         return 'light';
     }
+
+    root.classList.add('admin-theme');
 
     const resolved = resolveTheme(preference);
 

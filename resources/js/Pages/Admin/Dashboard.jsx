@@ -23,17 +23,17 @@ function Dashboard({ stats = [], chart = [], activity = [], quickActions = [] })
             <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
                 <PublishedChart data={chart} />
                 <section className="admin-panel">
-                    <h2 className="text-base font-semibold text-text">{t('admin.quick.title')}</h2>
+                    <h2 className="text-heading-2 font-semibold text-text">{t('admin.quick.title')}</h2>
                     <div className="mt-4 grid gap-2">
-                        {quickActions.map((action) => <Link key={action.href} href={localize(action.href)} className="flex min-h-11 items-center justify-between rounded-lg border border-border px-3 text-sm font-medium text-text hover:bg-bg">{t(action.label)}<ArrowRight className="size-4 text-muted" /></Link>)}
+                        {quickActions.map((action) => <Link key={action.href} href={localize(action.href)} className="flex min-h-11 items-center justify-between rounded-control border border-border px-3 text-body font-medium text-text transition duration-fast ease-standard hover:bg-surface-muted">{t(action.label)}<ArrowRight className="size-4 text-muted" /></Link>)}
                     </div>
                 </section>
             </div>
             <section className="admin-panel mt-6">
-                <h2 className="flex items-center gap-2 text-base font-semibold text-text"><Activity className="size-5" />{t('admin.activity.title')}</h2>
+                <h2 className="flex items-center gap-2 text-heading-2 font-semibold text-text"><Activity className="size-5 text-primary" />{t('admin.activity.title')}</h2>
                 <div className="mt-4 divide-y divide-border">
-                    {activity.map((item, index) => <Link key={`${item.type}-${index}`} href={localize(item.href)} className="flex items-center justify-between gap-4 py-3 text-sm hover:text-navy-600 dark:hover:text-gold-300"><span className="truncate">{item.title}</span><time className="shrink-0 text-xs text-muted">{item.at ? new Date(item.at).toLocaleDateString(locale) : ''}</time></Link>)}
-                    {!activity.length ? <p className="py-6 text-sm text-muted">{t('admin.activity.empty')}</p> : null}
+                    {activity.map((item, index) => <Link key={`${item.type}-${index}`} href={localize(item.href)} className="flex items-center justify-between gap-4 py-3 text-body transition duration-fast ease-standard hover:text-primary"><span className="truncate">{item.title}</span><time className="shrink-0 text-caption text-muted">{item.at ? new Date(item.at).toLocaleDateString(locale) : ''}</time></Link>)}
+                    {!activity.length ? <p className="py-6 text-body text-muted">{t('admin.activity.empty')}</p> : null}
                 </div>
             </section>
         </>

@@ -63,14 +63,11 @@ class HandleInertiaRequests extends Middleware
         $path = trim($request->path(), '/');
         $stripped = preg_replace('#^(en|my|zh)(/|$)#', '', $path) ?? '';
         $stripped = trim((string) $stripped, '/');
-        $suffix = $stripped === '' ? '' : '/'.$stripped;
-        $default = config('locales.default', 'my');
+        $canonical = url($stripped === '' ? '/' : '/'.$stripped);
         $alternates = [];
 
         foreach (config('locales.supported', ['en', 'my', 'zh']) as $locale) {
-            $alternates[$locale] = $locale === $default
-                ? url($suffix === '' ? '/' : $suffix)
-                : url('/'.$locale.$suffix);
+            $alternates[$locale] = $canonical;
         }
 
         return $alternates;

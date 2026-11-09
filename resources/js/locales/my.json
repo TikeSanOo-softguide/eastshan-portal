@@ -283,7 +283,13 @@
         "searchLabel": "ရှာရန်",
         "typeLabel": "အမျိုးအစား",
         "allTypes": "အမျိုးအစားအားလုံး",
-        "apply": "အသုံးပြုရန်",
+        "apply": "ရှာရန်",
+        "clearFilters": "စစ်ထုတ်မှုများ ဖယ်ရှားရန်",
+        "resultsCount": "အဖွဲ့အစည်း {{count}} ခု",
+        "leadersCount": "ခေါင်းဆောင် {{count}} ဦး",
+        "unitsCount": "ဌာနခွဲ {{count}} ခု",
+        "viewProfile": "ကြည့်ရန်",
+        "noAddress": "လိပ်စာ မဖော်ပြထားပါ",
         "emptyTitle": "အဖွဲ့အစည်း မတွေ့ပါ",
         "emptyBody": "အခြားစကားလုံးဖြင့် ရှာကြည့်ပါ သို့မဟုတ် အမျိုးအစား စစ်ထုတ်မှုကို ဖယ်ပါ။",
         "subDepartments": "လက်အောက်ဌာနများ",
@@ -413,7 +419,17 @@
             "contentPages": "အကြောင်းအရာစာမျက်နှာများ",
             "infrastructure": "အခြေခံအဆောက်အအုံ",
             "news": "သတင်း",
-            "articles": "ဆောင်းပါးများ"
+            "articles": "ဆောင်းပါးများ",
+            "organization": "အဖွဲ့အစည်း",
+            "publishing": "ထုတ်ဝေရေး"
+        },
+        "crumb": {
+            "create": "အသစ်ဖန်တီးရန်",
+            "edit": "ပြင်ဆင်ရန်"
+        },
+        "notifications": {
+            "title": "အကြောင်းကြားချက်",
+            "empty": "အကြောင်းကြားချက် မရှိသေးပါ။"
         },
         "sidebar": {
             "navigation": "စီမံခန့်ခွဲမှု လမ်းညွှန်",
@@ -421,7 +437,8 @@
         },
         "topbar": {
             "search": "အကြောင်းအရာရှာရန်",
-            "userMenu": "အသုံးပြုသူမီနူး"
+            "userMenu": "အသုံးပြုသူမီနူး",
+            "notifications": "အကြောင်းကြားချက်"
         },
         "theme": {
             "label": "အပြင်အဆင်",
@@ -567,6 +584,34 @@
         "phone": "+95 1 000 0000",
         "email": "contact@example.com",
         "copyright": "© {{year}} အရှေ့ရှမ်းပေါ်တယ်။ နမူနာဆိုက်။"
+    },
+    "gallery": {
+        "metaTitle": "ပြခန်း",
+        "metaDescription": "အရှေ့ရှမ်းပေါ်တယ် နမူနာအတွက် ဓာတ်ပုံပြခန်း။",
+        "eyebrow": "ဓာတ်ပုံများ",
+        "title": "ပြခန်း",
+        "lead": "Layout စမ်းသပ်ရန် Official White House gallery ဓာတ်ပုံများကို သုံးထားသော ခေတ်မီ ဓာတ်ပုံကွက်။",
+        "collectionsLabel": "စုစည်းမှုများ",
+        "resultsCount": "ဓာတ်ပုံ {{count}} ပုံ",
+        "close": "ပိတ်ရန်",
+        "credit": "Official White House Photo",
+        "collections": {
+            "all": "အားလုံး",
+            "events": "ပွဲများ",
+            "visits": "ခရီးစဉ်များ"
+        },
+        "items": [
+            { "title": "Oval Office လက်မှတ်ထိုးခြင်း" },
+            { "title": "Ballroom သံမဏိ အခမ်းအနား" },
+            { "title": "Lincoln Memorial မိန့်ခွန်း" },
+            { "title": "Air Force One ဆိုက်ရောက်မှု" },
+            { "title": "Marine One ထွက်ခွာမှု" },
+            { "title": "Oval Office တွေ့ဆုံမှု" },
+            { "title": "Red Room အင်တာဗျူး" },
+            { "title": "White House Halloween" },
+            { "title": "Joint Base Andrews ထွက်ခွာမှု" },
+            { "title": "Air Force One တက်ရောက်မှု" }
+        ]
     },
     "news": {
         "metaTitle": "နေ့စဉ်သတင်း",

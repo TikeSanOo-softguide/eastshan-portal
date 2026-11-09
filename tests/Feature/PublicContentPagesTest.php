@@ -20,7 +20,7 @@ class PublicContentPagesTest extends TestCase
 
     public function test_institutions_index_filters_and_paginates(): void
     {
-        $this->get('/en/institutions?type=special_region&q=Amber')
+        $this->get('/institutions?type=special_region&q=Amber')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/Institutions/Index')
@@ -33,7 +33,7 @@ class PublicContentPagesTest extends TestCase
 
     public function test_institution_detail_uses_resource_shape(): void
     {
-        $this->get('/en/institutions/amber-river')
+        $this->get('/institutions/amber-river')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/Institutions/Show')
@@ -46,7 +46,7 @@ class PublicContentPagesTest extends TestCase
 
     public function test_leadership_page_groups_by_institution(): void
     {
-        $this->get('/en/leadership')
+        $this->get('/leadership')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/Leadership/Index')
@@ -58,7 +58,7 @@ class PublicContentPagesTest extends TestCase
 
     public function test_about_pages_sanitize_body_html(): void
     {
-        $this->get('/en/about/history')
+        $this->get('/about/history')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/About/Show')
@@ -73,7 +73,7 @@ class PublicContentPagesTest extends TestCase
 
     public function test_heritage_route_renders_about_template(): void
     {
-        $this->get('/en/heritage')
+        $this->get('/heritage')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/About/Show')
@@ -82,7 +82,7 @@ class PublicContentPagesTest extends TestCase
 
     public function test_infrastructure_tabs_and_township_filter(): void
     {
-        $this->get('/en/infrastructure/education?township=riverbend')
+        $this->get('/infrastructure/education?township=riverbend')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/Infrastructure/Index')

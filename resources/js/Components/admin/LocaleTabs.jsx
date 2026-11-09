@@ -18,8 +18,8 @@ export default function LocaleTabs({ children }) {
                         role="tab"
                         aria-selected={active === locale}
                         onClick={() => setActive(locale)}
-                        className={`min-h-11 border-b-2 px-4 text-sm font-medium ${
-                            active === locale ? 'border-navy-600 text-text dark:border-gold-400' : 'border-transparent text-muted hover:text-text'
+                        className={`min-h-11 border-b-2 px-4 text-label font-medium transition duration-fast ease-standard ${
+                            active === locale ? 'border-primary text-text' : 'border-transparent text-muted hover:text-text'
                         }`}
                     >
                         {t(labels[locale])}

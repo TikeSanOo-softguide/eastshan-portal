@@ -1,8 +1,17 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import laravel from 'laravel-vite-plugin';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+    test: {
+        environment: 'jsdom',
+        setupFiles: './resources/js/test/setup.tsx',
+        css: false,
+        include: [
+            'resources/js/Components/admin/ui/**/*.test.tsx',
+            'resources/js/lib/**/*.test.js',
+        ],
+    },
     plugins: [
         laravel({
             input: 'resources/js/app.jsx',

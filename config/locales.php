@@ -7,9 +7,8 @@ return [
     'default' => 'my',
 
     /*
-    | The default locale is omitted from public URLs.
-    | /news is Myanmar. /en/news and /zh/news keep their prefix.
-    | /my/news redirects to /news.
+    | Public URLs are locale-free (e.g. /news). Language is chosen via
+    | session/cookie. Legacy /en/*, /my/*, /zh/* paths 301 to the clean URL.
     */
 
     /*

@@ -35,7 +35,7 @@ export default function DesktopNav({ className = '', tone = 'default' }) {
                 className,
             )}
         >
-            <ul className="flex w-full flex-wrap items-center justify-center gap-x-1 gap-y-0">
+            <ul className="flex w-full flex-wrap items-center justify-center gap-x-1 gap-y-1 px-4 pb-2.5 pt-1">
                 {navigation.map((item) => {
                     const current = branchIsCurrent(page.url, locale, item);
 

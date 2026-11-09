@@ -1,4 +1,4 @@
-import { CheckCircle2, X, XCircle } from 'lucide-react';
+import { Toast, ToastViewport } from '@/Components/admin/ui/toast';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -39,42 +39,24 @@ export default function FlashToasts({ flash = {} }) {
         return () => window.clearTimeout(timer);
     }, [flash.success, flash.error, i18n, t]);
 
-    return (
-        <div
-            className="fixed end-4 top-20 z-[60] flex w-[min(24rem,calc(100%-2rem))] flex-col gap-2"
-            aria-live="polite"
-        >
-            {messages.map((message) => {
-                const Icon = message.type === 'success' ? CheckCircle2 : XCircle;
+    const dismissLabel = t('admin.flash.dismiss', { defaultValue: 'Dismiss' });
 
-                return (
-                    <div
-                        key={message.id}
-                        className={`flex items-start gap-3 rounded-lg border bg-surface p-4 shadow-lg ${message.type === 'success' ? 'border-emerald-500/40' : 'border-red-500/40'}`}
-                    >
-                        <Icon
-                            className={`mt-0.5 size-5 shrink-0 ${message.type === 'success' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}
-                        />
-                        <p className="min-w-0 flex-1 text-sm text-text">
-                            {message.text}
-                        </p>
-                        <button
-                            type="button"
-                            onClick={() =>
-                                setMessages((items) =>
-                                    items.filter((item) => item.id !== message.id),
-                                )
-                            }
-                            className="text-muted hover:text-text"
-                            aria-label={t('admin.flash.dismiss', {
-                                defaultValue: 'Dismiss',
-                            })}
-                        >
-                            <X className="size-4" />
-                        </button>
-                    </div>
-                );
-            })}
-        </div>
+    return (
+        <ToastViewport>
+            {messages.map((message) => (
+                <Toast
+                    key={message.id}
+                    tone={message.type === 'success' ? 'success' : 'danger'}
+                    dismissLabel={dismissLabel}
+                    onDismiss={() =>
+                        setMessages((items) =>
+                            items.filter((item) => item.id !== message.id),
+                        )
+                    }
+                >
+                    {message.text}
+                </Toast>
+            ))}
+        </ToastViewport>
     );
 }

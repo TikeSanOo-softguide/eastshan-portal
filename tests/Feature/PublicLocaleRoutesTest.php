@@ -21,7 +21,7 @@ class PublicLocaleRoutesTest extends TestCase
     public function test_main_public_routes_render_in_each_locale(): void
     {
         $paths = [
-            '',
+            '/',
             '/news',
             '/articles/knowledge',
             '/articles/literary',
@@ -36,15 +36,15 @@ class PublicLocaleRoutesTest extends TestCase
 
         foreach (['my', 'en', 'zh'] as $locale) {
             foreach ($paths as $path) {
-                $url = $locale === 'my'
-                    ? ($path === '' ? '/' : $path)
-                    : '/'.$locale.$path;
-
-                $this->get($url)->assertOk();
+                $this->withSession(['locale' => $locale])
+                    ->get($path)
+                    ->assertOk();
             }
         }
 
+        $this->get('/en/news')->assertRedirect('/news');
         $this->get('/my/news')->assertRedirect('/news');
+        $this->get('/zh/news')->assertRedirect('/news');
     }
 
     public function test_unknown_path_renders_translated_not_found_page(): void
@@ -57,13 +57,14 @@ class PublicLocaleRoutesTest extends TestCase
                 ->where('locale', 'my'));
     }
 
-    public function test_sitemap_lists_locale_alternates(): void
+    public function test_sitemap_lists_clean_urls(): void
     {
         $this->get('/sitemap.xml')
             ->assertOk()
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
-            ->assertSee('/en/news', false)
-            ->assertSee('/zh/news', false)
+            ->assertSee('/news', false)
+            ->assertDontSee('/en/news', false)
+            ->assertDontSee('/zh/news', false)
             ->assertDontSee('/my/news', false)
             ->assertSee('hreflang="zh-Hans"', false);
     }

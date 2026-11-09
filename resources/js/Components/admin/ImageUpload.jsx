@@ -20,16 +20,16 @@ export default function ImageUpload({ label, value, onChange, error, accept = 'i
     return (
         <div>
             <label htmlFor={inputId} className="admin-label">{label}</label>
-            <label htmlFor={inputId} className="mt-1 flex min-h-32 cursor-pointer items-center justify-center rounded-lg border border-dashed border-border bg-bg p-4 hover:border-navy-400">
+            <label htmlFor={inputId} className="mt-1 flex min-h-32 cursor-pointer items-center justify-center rounded-control border border-dashed border-border bg-surface-muted p-4 transition duration-fast ease-standard hover:border-primary/40">
                 <input id={inputId} type="file" accept={accept} className="sr-only" aria-label={label} onChange={(e) => onChange(e.target.files?.[0] ?? null)} />
                 {preview ? (
                     <img src={preview} alt="" className="max-h-40 rounded-md object-contain" />
                 ) : (
-                    <span className="flex flex-col items-center gap-2 text-sm text-muted"><ImageIcon className="size-6" />{t('admin.form.chooseImage')}</span>
+                    <span className="flex flex-col items-center gap-2 text-body text-muted"><ImageIcon className="size-6 text-muted" />{t('admin.form.chooseImage')}</span>
                 )}
             </label>
-            {value instanceof File ? <button type="button" onClick={() => { setPreview(null); onChange(null); }} className="mt-2 inline-flex items-center gap-1 text-sm text-red-600 dark:text-red-400"><X className="size-4" />{t('admin.form.removeImage')}</button> : null}
-            {error ? <p className="mt-1 text-sm text-red-600 dark:text-red-400">{error}</p> : null}
+            {value instanceof File ? <button type="button" onClick={() => { setPreview(null); onChange(null); }} className="mt-2 inline-flex items-center gap-1 text-helper text-danger"><X className="size-4" />{t('admin.form.removeImage')}</button> : null}
+            {error ? <p className="admin-error">{error}</p> : null}
         </div>
     );
 }
