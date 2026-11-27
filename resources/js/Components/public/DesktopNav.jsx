@@ -9,15 +9,13 @@ import { useTranslation } from 'react-i18next';
 
 function itemClass(active, inverse) {
     return cx(
-        'inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-[8px] px-4 py-2.5 text-[13px] font-normal uppercase tracking-[0.15em] transition-colors duration-200',
+        'inline-flex min-h-10 shrink-0 items-center whitespace-nowrap px-3.5 text-[15px] font-medium uppercase tracking-[0.1em] transition-colors duration-200',
         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
         inverse
-            ? active
-                ? 'bg-white/15 text-white'
-                : 'text-white hover:bg-white/10'
+            ? 'text-white'
             : active
-              ? 'bg-navy-900/10 text-navy-900'
-              : 'text-text/80 hover:text-navy-900',
+              ? 'text-accent group-hover/header:text-white'
+              : 'text-primary/70 hover:text-accent group-hover/header:text-white group-hover/header:hover:text-white',
     );
 }
 
@@ -31,11 +29,11 @@ export default function DesktopNav({ className = '', tone = 'default' }) {
         <nav
             aria-label={t('nav.primaryLabel')}
             className={cx(
-                'hidden self-stretch lg:flex lg:items-center',
+                'mx-auto hidden w-full max-w-content self-stretch overflow-x-auto [scrollbar-width:none] lg:flex lg:items-center [&::-webkit-scrollbar]:hidden',
                 className,
             )}
         >
-            <ul className="flex w-full flex-wrap items-center justify-center gap-x-1 gap-y-1 px-4 pb-2.5 pt-1">
+            <ul className="flex w-full flex-nowrap items-center justify-center gap-x-[clamp(0.75rem,calc((100%-69.5rem)/6),3.25rem)] px-2 pb-3 pt-0.5">
                 {navigation.map((item) => {
                     const current = branchIsCurrent(page.url, locale, item);
 

@@ -1,9 +1,10 @@
 import Breadcrumb from '@/Components/public/Breadcrumb';
 import EmptyState from '@/Components/public/EmptyState';
+import RegionArticle from '@/Components/public/RegionArticle';
 import ListSkeleton from '@/Components/public/ListSkeleton';
-import PageHero from '@/Components/public/PageHero';
 import Pagination from '@/Components/public/Pagination';
 import Container from '@/Components/ui/Container';
+import { regionCopy } from '@/content/regionCopy';
 import { cx } from '@/lib/cx';
 import { localizedHref } from '@/lib/navigation';
 import PublicLayout from '@/Layouts/PublicLayout';
@@ -70,6 +71,41 @@ export default function InfrastructureIndex({
         };
     }, []);
 
+    const copy = regionCopy[category];
+
+    if (copy) {
+        return (
+            <PublicLayout>
+                <Head title={copy.title}>
+                    <meta
+                        head-key="description"
+                        name="description"
+                        content={copy.sections[0]?.paragraphs[0] ?? copy.title}
+                    />
+                </Head>
+                <Container className="py-6 sm:py-8">
+                    <Breadcrumb
+                        items={[
+                            {
+                                label: t('nav.home'),
+                                href: localizedHref(locale, '/'),
+                            },
+                            {
+                                label: t('nav.infrastructure'),
+                                href: localizedHref(
+                                    locale,
+                                    '/infrastructure/education',
+                                ),
+                            },
+                            { label: copy.title },
+                        ]}
+                    />
+                    <RegionArticle copy={copy} />
+                </Container>
+            </PublicLayout>
+        );
+    }
+
     const visitCategory = (href, nextTownship = township) => {
         router.get(
             localizedHref(locale, href),
@@ -95,7 +131,7 @@ export default function InfrastructureIndex({
                 />
             </Head>
 
-            <Container className="py-12 sm:py-16">
+            <Container className="py-6 sm:py-8">
                 <Breadcrumb
                     items={[
                         {
@@ -114,13 +150,6 @@ export default function InfrastructureIndex({
                         },
                     ]}
                 />
-                <PageHero
-                    eyebrow={t('infrastructure.eyebrow')}
-                    title={t('infrastructure.title')}
-                >
-                    {t('infrastructure.lead')}
-                </PageHero>
-
                 <div
                     role="tablist"
                     aria-label={t('infrastructure.tabsLabel')}
@@ -169,7 +198,7 @@ export default function InfrastructureIndex({
                                     next,
                                 );
                             }}
-                            className="min-h-11 w-full border-border bg-surface text-sm focus:border-accent focus:ring-accent"
+                            className="min-h-11 w-full rounded-control border border-navy-100 bg-white px-3 text-sm text-text focus:border-accent focus:ring-accent"
                         >
                             <option value="">
                                 {t('infrastructure.allTownships')}
@@ -192,7 +221,7 @@ export default function InfrastructureIndex({
                     ].map(([key, value]) => (
                         <li
                             key={key}
-                            className="border border-border bg-surface px-5 py-6"
+                            className="public-panel px-5 py-6"
                         >
                             <p className="text-xs uppercase tracking-[0.14em] text-muted">
                                 {t(`infrastructure.summary.${key}`)}

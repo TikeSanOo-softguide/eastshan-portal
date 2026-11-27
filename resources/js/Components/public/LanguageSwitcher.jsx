@@ -9,17 +9,64 @@ const LOCALE_ORDER = ['my', 'en', 'zh'];
 const META = {
     my: {
         labelKey: 'common.language.my',
-        short: 'MY',
     },
     en: {
         labelKey: 'common.language.en',
-        short: 'EN',
     },
     zh: {
         labelKey: 'common.language.zh',
-        short: '中文',
     },
 };
+
+function starPoints(outer, inner) {
+    const points = [];
+
+    for (let index = 0; index < 10; index += 1) {
+        const radius = index % 2 === 0 ? outer : inner;
+        const angle = -Math.PI / 2 + (index * Math.PI) / 5;
+        points.push(
+            `${(Math.cos(angle) * radius).toFixed(2)},${(Math.sin(angle) * radius).toFixed(2)}`,
+        );
+    }
+
+    return points.join(' ');
+}
+
+function Flag({ locale }) {
+    if (locale === 'en') {
+        return (
+            <svg viewBox="0 0 60 30" className="h-full w-full" aria-hidden="true">
+                <rect width="60" height="30" fill="#012169" />
+                <path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" strokeWidth="6" />
+                <path d="M0 0 L60 30 M60 0 L0 30" stroke="#C8102E" strokeWidth="3" />
+                <path d="M30 0 V30 M0 15 H60" stroke="#fff" strokeWidth="10" />
+                <path d="M30 0 V30 M0 15 H60" stroke="#C8102E" strokeWidth="6" />
+            </svg>
+        );
+    }
+
+    if (locale === 'zh') {
+        return (
+            <svg viewBox="0 0 30 20" className="h-full w-full" aria-hidden="true">
+                <rect width="30" height="20" fill="#DE2910" />
+                <polygon points={starPoints(4.2, 1.6)} fill="#FFDE00" transform="translate(6.2 6.4)" />
+                <polygon points={starPoints(1.45, 0.55)} fill="#FFDE00" transform="translate(12.2 2.6) rotate(24)" />
+                <polygon points={starPoints(1.45, 0.55)} fill="#FFDE00" transform="translate(14.4 5.2) rotate(-12)" />
+                <polygon points={starPoints(1.45, 0.55)} fill="#FFDE00" transform="translate(14.4 8.4) rotate(12)" />
+                <polygon points={starPoints(1.45, 0.55)} fill="#FFDE00" transform="translate(12.2 11) rotate(-24)" />
+            </svg>
+        );
+    }
+
+    return (
+        <svg viewBox="0 0 30 20" className="h-full w-full" aria-hidden="true">
+            <rect width="30" height="6.67" fill="#FECB00" />
+            <rect y="6.67" width="30" height="6.66" fill="#34B233" />
+            <rect y="13.33" width="30" height="6.67" fill="#EA2839" />
+            <polygon points={starPoints(5.1, 2)} fill="#fff" transform="translate(15 10)" />
+        </svg>
+    );
+}
 
 function currentBarePath() {
     const url = new URL(window.location.href);
@@ -79,12 +126,10 @@ export default function LanguageSwitcher({ tone = 'default', mode = 'public' }) 
         <button
             type="button"
             className={cx(
-                'inline-flex h-8 items-center justify-center rounded-[6px] border px-2.5 text-xs font-medium',
+                'inline-flex h-9 items-center justify-center rounded-md px-1',
                 'transition-colors duration-200',
                 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-                onNavy
-                    ? 'border-white/25 bg-white/10 text-white hover:bg-white/20'
-                    : 'border-border bg-surface text-text hover:bg-text/5',
+                onNavy ? 'hover:bg-white/10' : 'hover:bg-text/5',
                 pending && 'pointer-events-none opacity-70',
             )}
             aria-label={`${t('common.language.label')}: ${t(current.labelKey)}. ${t('common.language.next', { lang: t(upcomingMeta.labelKey) })}`}
@@ -92,7 +137,9 @@ export default function LanguageSwitcher({ tone = 'default', mode = 'public' }) 
             disabled={pending}
             onClick={cycle}
         >
-            <span className="leading-none tracking-wide">{current.short}</span>
+            <span className="inline-flex h-5 w-7 overflow-hidden rounded-[2px]">
+                <Flag locale={locale} />
+            </span>
         </button>
     );
 }

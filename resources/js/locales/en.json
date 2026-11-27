@@ -25,6 +25,7 @@
         "primaryLabel": "Primary",
         "menu": "Menu",
         "institutions": "Institutions",
+        "institutionList": "Directory",
         "about": "About the Region",
         "history": "History",
         "socioEconomy": "Socio-economy",
@@ -43,7 +44,11 @@
         "newsArticles": "News Articles",
         "contact": "Contact",
         "leadership": "Leadership",
-        "gallery": "Gallery"
+        "gallery": "Gallery",
+        "galleryAll": "All",
+        "galleryEvents": "Events",
+        "galleryVisits": "Visits",
+        "liveBroadcast": "Live Broadcast"
     },
     "home": {
         "eyebrow": "Public",
@@ -59,11 +64,11 @@
             "scroll": "Scroll"
         },
         "aboutShan": {
-            "title": "About Shan State",
-            "p1": "Eastshan stands at a crossroads of hills, rivers, and shared memory. This portal gathers public information so residents and visitors can find institutions, services, and notices without hunting across scattered pages.",
-            "p2": "From township offices to schools and clinics, the region’s daily life depends on clear facts—opening hours, contacts, and updates that people can trust. Sample pages here show how that information can be presented with calm, readable structure.",
-            "p3": "Culture and heritage remain part of the same story: language, custom, and place. They deserve space beside infrastructure and administration, not as decoration but as context for how communities live and work together.",
-            "p4": "This statement is placeholder copy for layout review. It does not speak for a real office, a real official, or a real political claim. Replace it with approved regional text before launch.",
+            "title": "“Peace, Unity, Development”",
+            "goalLabel": "Political objective",
+            "goal": "Advance steadily along the line “Peace, Unity, and Development,” and build an advanced ethnic self-administered region of the three districts of Mongla, Silu, and Nampan as one—safeguarding the national border and ethnic unity, rejecting secession, remaining non-aligned, and resolving conflicts through political dialogue.",
+            "foreignLabel": "Foreign relations policy",
+            "foreign": "In line with the main line “Peace, Unity, and Development,” resolve conflicts through political dialogue, take part in no conflict, conduct external relations, and join constructive activities at home and abroad so the interests of all the ethnic people in the region can be advanced.",
             "signName": "Eastshan",
             "signRole": "Public information portal"
         },
@@ -371,14 +376,14 @@
     "contact": {
         "metaTitle": "Contact",
         "metaDescription": "Sample contact details and a message form for the Eastshan portal preview.",
-        "eyebrow": "Write",
-        "title": "Contact",
-        "lead": "Sample address and form. Messages are logged for this preview and are not delivered to a real office.",
+        "addressLabel": "Address",
+        "address": "Sample Civic Square, Eastshan",
+        "phoneLabel": "Phone",
         "name": "Name",
         "email": "Email",
         "message": "Message",
         "submit": "Send message",
-        "sent": "Message received. This preview only records it in the application log."
+        "sent": "Message received."
     },
     "seo": {
         "defaultDescription": "Sample public portal for Eastshan institutions, services, and notices."
@@ -613,48 +618,57 @@
             { "title": "Boarding Air Force One" }
         ]
     },
+    "liveBroadcast": {
+        "metaTitle": "Live Broadcast",
+        "metaDescription": "A sample live broadcast page with a video and a YouTube live player.",
+        "eyebrow": "Broadcast",
+        "title": "Live Broadcast",
+        "videoTitle": "Video",
+        "liveTitle": "YouTube Live"
+    },
     "news": {
         "metaTitle": "Daily News",
         "metaDescription": "Sample daily news cards for the Eastshan portal preview.",
         "rssTitle": "Eastshan Portal feed",
         "eyebrow": "Updates",
         "title": "Daily News",
+        "readMore": "Read more",
         "items": [
             {
                 "title": "Sample: Power maintenance",
-                "excerpt": "Scheduled maintenance will briefly affect evening supply in selected townships. Keep devices charged where possible."
+                "excerpt": "Scheduled maintenance will briefly affect evening supply in selected townships. Keep devices charged where possible. Normal service is expected once the work ends, and the detailed timetable is in the notice."
             },
             {
                 "title": "Sample: Bridge repair update",
-                "excerpt": "Repair crews continue work on the river crossing. Expect short delays during peak travel hours this week."
+                "excerpt": "Repair crews continue work on the river crossing. Expect short delays during peak travel hours this week. Drivers can use the diversion, and the latest status is on this page."
             },
             {
                 "title": "Sample: School term opens",
-                "excerpt": "The new term begins next Monday. Families can review opening hours and contact details on the education pages."
+                "excerpt": "The new term begins next Monday. Families can review opening hours and contact details on the education pages. Parents can prepare arrival times and the papers schools will ask for."
             },
             {
                 "title": "Sample: Clinic hours change",
-                "excerpt": "Two township clinics adjust afternoon hours. Check the notice board or this digest before you travel."
+                "excerpt": "Two township clinics adjust afternoon hours. Check the notice board or this digest before you travel. Morning hours stay the same, and only the afternoon session has changed."
             },
             {
                 "title": "Sample: Market day notice",
-                "excerpt": "Weekend market stalls relocate for road works. Traders should arrive early to confirm their assigned rows."
+                "excerpt": "Weekend market stalls relocate for road works. Traders should arrive early to confirm their assigned rows. The stall chart is posted at the market gate before opening."
             },
             {
                 "title": "Sample: Water service advisory",
-                "excerpt": "Low pressure may occur overnight while valves are inspected. Normal service is expected by morning."
+                "excerpt": "Low pressure may occur overnight while valves are inspected. Normal service is expected by morning. Affected wards and the restart time are listed in the full notice."
             },
             {
                 "title": "Sample: Community meeting",
-                "excerpt": "Ward offices host an open meeting on Saturday morning to share updates on local services and transport."
+                "excerpt": "Ward offices host an open meeting on Saturday morning to share updates on local services and transport. The invitation includes the place, the time, and who may attend."
             },
             {
                 "title": "Sample: Road safety reminder",
-                "excerpt": "Please slow down near school gates and construction zones. Temporary signs mark the affected stretches."
+                "excerpt": "Please slow down near school gates and construction zones. Temporary signs mark the affected stretches. The notice also lists the closed stretch and the diversion."
             },
             {
                 "title": "Sample: Heritage walk weekend",
-                "excerpt": "A short guided walk highlights local landmarks. Register at the cultural desk if your group plans to join."
+                "excerpt": "A short guided walk highlights local landmarks. Register at the cultural desk if your group plans to join. The route, meeting time, and group size are in the full note."
             }
         ]
     },

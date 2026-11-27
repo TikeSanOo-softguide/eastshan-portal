@@ -25,6 +25,7 @@ class SitemapController extends Controller
             '/infrastructure/electricity',
             '/infrastructure/roads-bridges',
             '/news',
+            '/live-broadcast',
             '/articles/knowledge',
             '/articles/literary',
             '/articles/news',

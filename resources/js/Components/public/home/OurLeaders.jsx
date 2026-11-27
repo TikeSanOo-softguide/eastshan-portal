@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
  * stronger active elevation, pagination dots.
  */
 
-const LEADERS = [
+export const HOME_LEADERS = [
     {
         id: 1,
         image: '/images/leaders/leader-1.jpg',
@@ -239,11 +239,11 @@ export default function OurLeaders() {
         return () => window.clearTimeout(timer);
     }, [inView, reduced]);
 
-    const count = LEADERS.length;
+    const count = HOME_LEADERS.length;
     const [cardWidth, setCardWidth] = useState(0);
     const [viewportWidth, setViewportWidth] = useState(0);
 
-    const slides = [LEADERS[count - 1], ...LEADERS, LEADERS[0]];
+    const slides = [HOME_LEADERS[count - 1], ...HOME_LEADERS, HOME_LEADERS[0]];
     const [trackIndex, setTrackIndex] = useState(1);
     const [instant, setInstant] = useState(false);
 
@@ -405,7 +405,7 @@ export default function OurLeaders() {
                     />
                     <motion.p
                         variants={reduced ? undefined : headerItem}
-                        className="mt-4 text-sm leading-6 text-[#6b6b6b] sm:text-base"
+                        className="mt-4 text-sm leading-6 text-muted sm:text-base"
                     >
                         {t('home.ourLeaders.lead')}
                     </motion.p>
@@ -591,7 +591,7 @@ export default function OurLeaders() {
                             ease: EASE,
                         }}
                     >
-                        {LEADERS.map((leader, dotIndex) => {
+                        {HOME_LEADERS.map((leader, dotIndex) => {
                             const selected = dotIndex === activeLogical;
                             return (
                                 <button

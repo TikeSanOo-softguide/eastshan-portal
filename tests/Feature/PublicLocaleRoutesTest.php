@@ -23,6 +23,7 @@ class PublicLocaleRoutesTest extends TestCase
         $paths = [
             '/',
             '/news',
+            '/live-broadcast',
             '/articles/knowledge',
             '/articles/literary',
             '/articles/news',

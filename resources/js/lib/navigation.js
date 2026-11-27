@@ -13,17 +13,26 @@ export const navigation = [
         ],
     },
     {
+        key: 'nav.liveBroadcast',
+        href: '/live-broadcast',
+    },
+    {
         key: 'nav.institutions',
         href: '/institutions',
         quick: true,
-    },
-    {
-        key: 'nav.leadership',
-        href: '/leadership',
+        children: [
+            { key: 'nav.institutionList', href: '/institutions', exact: true },
+            { key: 'nav.leadership', href: '/leadership' },
+        ],
     },
     {
         key: 'nav.gallery',
         href: '/gallery',
+        children: [
+            { key: 'nav.galleryAll', href: '/gallery', exact: true },
+            { key: 'nav.galleryEvents', href: '/gallery/events' },
+            { key: 'nav.galleryVisits', href: '/gallery/visits' },
+        ],
     },
     {
         key: 'nav.about',
@@ -33,6 +42,7 @@ export const navigation = [
             { key: 'nav.socioEconomy', href: '/about/socio-economy' },
             { key: 'nav.religion', href: '/about/religion' },
             { key: 'nav.customs', href: '/about/customs' },
+            { key: 'nav.heritage', href: '/heritage', quick: true },
         ],
     },
     {
@@ -47,11 +57,6 @@ export const navigation = [
                 href: '/infrastructure/roads-bridges',
             },
         ],
-    },
-    {
-        key: 'nav.heritage',
-        href: '/heritage',
-        quick: true,
     },
     {
         key: 'nav.contact',
@@ -79,9 +84,13 @@ export function currentPath(url) {
     return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
 }
 
-export function isCurrentHref(url, locale, href) {
+export function isCurrentHref(url, locale, href, { exact = false } = {}) {
     const path = currentPath(url);
     const target = localizedHref(locale, href);
+
+    if (exact) {
+        return path === target;
+    }
 
     return path === target || path.startsWith(`${target}/`);
 }
@@ -100,7 +109,7 @@ export function branchIsCurrent(url, locale, item) {
     }
 
     return (item.children ?? []).some((child) =>
-        isCurrentHref(url, locale, child.href),
+        isCurrentHref(url, locale, child.href, { exact: Boolean(child.exact) }),
     );
 }
 

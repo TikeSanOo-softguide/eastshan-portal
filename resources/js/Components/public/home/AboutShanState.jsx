@@ -9,7 +9,10 @@ import {
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-const paragraphs = ['p1', 'p2', 'p3', 'p4'];
+const blocks = [
+    { label: 'goalLabel', body: 'goal' },
+    { label: 'foreignLabel', body: 'foreign' },
+];
 
 /** Dim → lit opacity (Redo Media style). Background stays white. */
 const DIM = 0.22;
@@ -134,20 +137,32 @@ export default function AboutShanState() {
                     />
                 )}
 
-                <div className="space-y-6">
-                    {paragraphs.map((key) =>
-                        reduced ? (
-                            <p key={key} className={bodyClass}>
-                                {t(`home.aboutShan.${key}`)}
-                            </p>
-                        ) : (
-                            <ScrollRevealParagraph
-                                key={key}
-                                text={t(`home.aboutShan.${key}`)}
-                                className={bodyClass}
-                            />
-                        ),
-                    )}
+                <div className="space-y-8">
+                    {blocks.map((block) => (
+                        <div key={block.body}>
+                            {reduced ? (
+                                <h3 className="mb-3 text-center font-display text-lg font-medium text-navy-900">
+                                    {t(`home.aboutShan.${block.label}`)}
+                                </h3>
+                            ) : (
+                                <ScrollRevealLine
+                                    as="h3"
+                                    text={t(`home.aboutShan.${block.label}`)}
+                                    className="mb-3 text-center font-display text-lg font-medium text-navy-900"
+                                />
+                            )}
+                            {reduced ? (
+                                <p className={bodyClass}>
+                                    {t(`home.aboutShan.${block.body}`)}
+                                </p>
+                            ) : (
+                                <ScrollRevealParagraph
+                                    text={t(`home.aboutShan.${block.body}`)}
+                                    className={bodyClass}
+                                />
+                            )}
+                        </div>
+                    ))}
                 </div>
 
                 <footer className="mt-8 text-center sm:mt-10">

@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+.max-w-content {
+    max-width: 1440px;
+}
+
 :root,
 .light {
     --bg: 248 250 252;
@@ -76,6 +80,10 @@ html[lang='zh-CN'] {
 }
 
 @layer components {
+    .public-panel {
+        @apply rounded-control bg-white shadow-[0_14px_36px_-24px_rgba(10,20,51,0.5)];
+    }
+
     .admin-input {
         @apply min-h-11 w-full rounded-control border-border bg-surface px-3 text-body text-text placeholder:text-muted transition duration-fast ease-standard focus:border-focus focus:ring-focus;
     }

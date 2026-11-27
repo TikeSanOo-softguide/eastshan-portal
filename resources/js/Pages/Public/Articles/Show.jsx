@@ -25,7 +25,7 @@ export default function ArticleShow({ article, related = [] }) {
                 />
             </Head>
 
-            <Container className="py-12 sm:py-16">
+            <Container className="py-6 sm:py-8">
                 <Breadcrumb
                     items={[
                         { label: t('nav.home'), href: localizedHref(locale, '/') },
@@ -90,7 +90,7 @@ export default function ArticleShow({ article, related = [] }) {
                                 alt=""
                                 width={960}
                                 height={540}
-                                className="mt-8 aspect-[16/9] w-full object-cover bg-navy-100"
+                                className="mt-8 aspect-[16/9] w-full rounded-control object-cover bg-navy-100"
                                 onError={(event) => {
                                     event.currentTarget.style.display = 'none';
                                 }}

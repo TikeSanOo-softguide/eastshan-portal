@@ -166,7 +166,7 @@ export default function MobileNav({ id, open, onClose }) {
                     aria-label={t('nav.primaryLabel')}
                     className="overflow-y-auto px-4 py-2"
                 >
-                    <ul>
+                    <ul className="space-y-1">
                         {navigation.map((item) => {
                             const current = branchIsCurrent(
                                 page.url,
@@ -179,11 +179,11 @@ export default function MobileNav({ id, open, onClose }) {
                                     <Link
                                         href={localizedHref(locale, item.href)}
                                         className={cx(
-                                            'flex min-h-11 items-center text-[13px] font-normal uppercase tracking-[0.15em]',
+                                            'flex min-h-11 items-center px-2.5 text-[15px] font-medium uppercase tracking-[0.1em]',
                                             'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                                             current
-                                                ? 'text-navy-900'
-                                                : 'text-text/80',
+                                                ? 'text-accent'
+                                                : 'text-primary/70 hover:text-accent',
                                         )}
                                         aria-current={
                                             current ? 'page' : undefined
@@ -193,13 +193,18 @@ export default function MobileNav({ id, open, onClose }) {
                                         {t(item.key)}
                                     </Link>
                                     {item.children ? (
-                                        <ul className="mb-2 flex flex-wrap gap-1 pb-2 ps-1">
+                                        <ul className="mb-3 mt-1 flex flex-wrap gap-3 ps-2">
                                             {item.children.map((child) => {
                                                 const childCurrent =
                                                     isCurrentHref(
                                                         page.url,
                                                         locale,
                                                         child.href,
+                                                        {
+                                                            exact: Boolean(
+                                                                child.exact,
+                                                            ),
+                                                        },
                                                     );
 
                                                 return (
@@ -210,11 +215,11 @@ export default function MobileNav({ id, open, onClose }) {
                                                                 child.href,
                                                             )}
                                                             className={cx(
-                                                                'inline-flex items-center px-3 py-2 text-[12px] font-normal uppercase tracking-[0.15em]',
+                                                                'inline-flex items-center px-3 py-1.5 text-[15px] font-medium uppercase tracking-[0.1em]',
                                                                 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                                                                 childCurrent
-                                                                    ? 'bg-navy-900 text-white'
-                                                                    : 'text-text/80 hover:text-navy-900',
+                                                                    ? 'text-accent'
+                                                                    : 'text-primary/70 hover:text-accent',
                                                             )}
                                                             aria-current={
                                                                 childCurrent

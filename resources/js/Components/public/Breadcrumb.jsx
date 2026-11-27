@@ -11,7 +11,7 @@ export default function Breadcrumb({ items = [] }) {
     }
 
     return (
-        <nav aria-label={t('common.breadcrumb')} className="mb-4">
+        <nav aria-label={t('common.breadcrumb')} className="mb-8">
             <ol className="flex flex-wrap items-center gap-1 text-sm text-muted">
                 {items.map((item, index) => {
                     const last = index === items.length - 1;

@@ -27,7 +27,7 @@ export default function InstitutionShow({ institution }) {
                 />
             </Head>
 
-            <Container className="py-12 sm:py-16">
+            <Container className="py-6 sm:py-8">
                 <Breadcrumb
                     items={[
                         {
@@ -79,25 +79,23 @@ export default function InstitutionShow({ institution }) {
                                     {institution.leaders.map((leader) => (
                                         <li
                                             key={leader.id}
-                                            className="border border-border bg-surface p-4"
+                                            className="public-panel flex gap-4 p-4"
                                         >
-                                            <div className="flex gap-4">
-                                                <img
-                                                    src={leader.photo}
-                                                    alt=""
-                                                    width={96}
-                                                    height={120}
-                                                    loading="lazy"
-                                                    className="h-28 w-24 object-cover bg-navy-100"
-                                                />
-                                                <div className="min-w-0">
-                                                    <h3 className="font-display text-lg text-text">
-                                                        {leader.name}
-                                                    </h3>
-                                                    <p className="mt-1 text-sm text-muted">
-                                                        {leader.position}
-                                                    </p>
-                                                </div>
+                                            <img
+                                                src={leader.photo}
+                                                alt=""
+                                                width={96}
+                                                height={120}
+                                                loading="lazy"
+                                                className="h-28 w-24 rounded-control object-cover bg-navy-100"
+                                            />
+                                            <div className="min-w-0">
+                                                <h3 className="font-display text-lg text-text">
+                                                    {leader.name}
+                                                </h3>
+                                                <p className="mt-1 text-sm text-muted">
+                                                    {leader.position}
+                                                </p>
                                             </div>
                                         </li>
                                     ))}
@@ -110,7 +108,7 @@ export default function InstitutionShow({ institution }) {
                         </section>
                     </div>
 
-                    <aside className="border border-border bg-surface p-6 h-fit">
+                    <aside className="public-panel h-fit p-6">
                         <h2 className="font-display text-xl text-text">
                             {t('institutions.contact')}
                         </h2>

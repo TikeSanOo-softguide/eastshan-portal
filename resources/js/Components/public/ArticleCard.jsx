@@ -9,7 +9,7 @@ export default function ArticleCard({ article }) {
     const locale = usePage().props.locale ?? 'my';
 
     return (
-        <article className="flex h-full flex-col border border-border bg-surface">
+        <article className="public-panel flex h-full flex-col overflow-hidden">
             <Link
                 href={localizedHref(locale, article.href)}
                 className={cx(

@@ -88,6 +88,36 @@ class SampleContentSeeder extends Seeder
                 ]);
             }
         }
+
+        $amber = collect($institutions)->first(
+            fn (Institution $institution) => $institution->slug === 'amber-river',
+        );
+
+        if ($amber instanceof Institution) {
+            $member = $roles[2];
+
+            for ($extra = 1; $extra <= 6; $extra++) {
+                $number++;
+                $photoNumber = (($number - 1) % 12) + 1;
+
+                Leader::query()->create([
+                    'institution_id' => $amber->id,
+                    'name' => $this->text(
+                        "Sample Leader {$number}",
+                        "နမူနာ ခေါင်းဆောင် {$number}",
+                        "示例负责人 {$number}",
+                    ),
+                    'position' => $member,
+                    'bio' => $this->text(
+                        'Sample biography for layout preview. This person is fictional, and the text is not about anyone real.',
+                        'ပုံစံစမ်းဖို့ ရေးထားတဲ့ နမူနာ ကိုယ်ရေးအကျဉ်းဖြစ်ပါတယ်။ ဒီပုဂ္ဂိုလ်ဟာ တကယ့်လူမဟုတ်သလို၊ ဘယ်သူ့အကြောင်းမှ ပြောထားတာမဟုတ်ပါ။',
+                        '这是用于版式预览的示例简介。人物完全虚构，并非对任何真实人物的记述。',
+                    ),
+                    'photo' => "samples/leaders/leader-{$photoNumber}.png",
+                    'sort_order' => 3 + $extra,
+                ]);
+            }
+        }
     }
 
     /**

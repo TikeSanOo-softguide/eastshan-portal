@@ -102,7 +102,7 @@ export default {
                 sc: 'var(--font-sc)',
             },
             maxWidth: {
-                content: '1200px',
+                content: '1440px',
             },
             keyframes: {
                 marquee: {

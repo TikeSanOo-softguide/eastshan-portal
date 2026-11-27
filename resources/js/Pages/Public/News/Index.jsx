@@ -8,8 +8,8 @@ import { useTranslation } from 'react-i18next';
 
 function NewsCard({ item, t }) {
     return (
-        <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_6px_18px_-12px_rgba(10,20,51,0.28)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_-14px_rgba(10,20,51,0.32)] sm:rounded-2xl">
-            <div className="relative aspect-[16/10] overflow-hidden bg-navy-50">
+        <article className="public-panel group flex h-full flex-col overflow-hidden transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(10,20,51,0.45)]">
+            <div className="relative aspect-[2/1] overflow-hidden bg-navy-50">
                 <img
                     src={item.image}
                     alt=""
@@ -25,9 +25,23 @@ function NewsCard({ item, t }) {
                 <h3 className="font-display text-lg font-normal tracking-tight text-navy-950 transition group-hover:text-navy-900 sm:text-xl">
                     {t(item.titleKey)}
                 </h3>
-                <p className="line-clamp-3 text-sm leading-6 text-[#6b6b6b]">
-                    {t(item.excerptKey)}
-                </p>
+                <div className="relative">
+                    <p className="line-clamp-3 text-sm leading-6 text-muted">
+                        {t(item.excerptKey)}
+                    </p>
+                    <span className="pointer-events-none absolute inset-x-0 bottom-0 flex h-6 items-center justify-end">
+                        <span
+                            aria-hidden="true"
+                            className="h-full w-8 shrink-0 bg-gradient-to-r from-transparent to-white"
+                        />
+                        <span className="whitespace-nowrap bg-white text-sm leading-6">
+                            <span className="text-muted">.. </span>
+                            <span className="font-medium text-accent">
+                                {t('news.readMore')}
+                            </span>
+                        </span>
+                    </span>
+                </div>
             </div>
         </article>
     );
@@ -59,7 +73,7 @@ export default function NewsIndex() {
                     ]}
                 />
 
-                <ul className="mt-4 grid list-none grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
+                <ul className="grid list-none grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
                     {NEWS_SAMPLES.map((item) => (
                         <li key={item.id} className="min-w-0">
                             <Link

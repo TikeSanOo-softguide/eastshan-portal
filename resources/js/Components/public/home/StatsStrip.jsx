@@ -115,7 +115,7 @@ export default function StatsStrip({ stats = {} }) {
                         className="mx-auto mt-4 block h-px w-12 bg-accent/70"
                         aria-hidden="true"
                     />
-                    <p className="mt-4 text-sm leading-6 text-[#6b6b6b] sm:text-base">
+                    <p className="mt-4 text-sm leading-6 text-muted sm:text-base">
                         {t('home.stats.lead')}
                     </p>
                 </motion.header>

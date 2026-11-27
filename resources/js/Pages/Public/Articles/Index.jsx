@@ -14,7 +14,7 @@ const CATEGORY_NAV_KEY = {
 
 function NewsCard({ item, t }) {
     return (
-        <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_6px_18px_-12px_rgba(10,20,51,0.28)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_-14px_rgba(10,20,51,0.32)] sm:rounded-2xl">
+        <article className="public-panel group flex h-full flex-col overflow-hidden transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(10,20,51,0.45)]">
             <div className="relative aspect-[16/10] overflow-hidden bg-navy-50">
                 <img
                     src={item.image}
@@ -31,7 +31,7 @@ function NewsCard({ item, t }) {
                 <h3 className="font-display text-lg font-normal tracking-tight text-navy-950 transition group-hover:text-navy-900 sm:text-xl">
                     {t(item.titleKey)}
                 </h3>
-                <p className="line-clamp-3 text-sm leading-6 text-[#6b6b6b]">
+                <p className="line-clamp-3 text-sm leading-6 text-muted">
                     {t(item.excerptKey)}
                 </p>
             </div>
@@ -66,7 +66,7 @@ export default function ArticlesIndex({ category = 'knowledge' }) {
                     ]}
                 />
 
-                <ul className="mt-4 grid list-none grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
+                <ul className="grid list-none grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
                     {NEWS_SAMPLES.map((item) => (
                         <li key={item.id} className="min-w-0">
                             <Link

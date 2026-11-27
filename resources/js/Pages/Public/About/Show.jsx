@@ -1,7 +1,9 @@
 import Breadcrumb from '@/Components/public/Breadcrumb';
 import EmptyState from '@/Components/public/EmptyState';
+import RegionArticle from '@/Components/public/RegionArticle';
 import RichText from '@/Components/public/RichText';
 import Container from '@/Components/ui/Container';
+import { regionCopy } from '@/content/regionCopy';
 import { cx } from '@/lib/cx';
 import { localizedHref } from '@/lib/navigation';
 import PublicLayout from '@/Layouts/PublicLayout';
@@ -34,6 +36,37 @@ export default function AboutShow({
     const locale = usePage().props.locale ?? 'my';
     const sectionLabel = t(sectionNavKey[section] ?? 'nav.about');
     const basePath = sectionPath(section);
+    const copy = regionCopy[section];
+
+    if (copy) {
+        return (
+            <PublicLayout>
+                <Head title={copy.title}>
+                    <meta
+                        head-key="description"
+                        name="description"
+                        content={copy.sections[0]?.paragraphs[0] ?? copy.title}
+                    />
+                </Head>
+                <Container className="py-6 sm:py-8">
+                    <Breadcrumb
+                        items={[
+                            {
+                                label: t('nav.home'),
+                                href: localizedHref(locale, '/'),
+                            },
+                            {
+                                label: t('nav.about'),
+                                href: localizedHref(locale, '/about/history'),
+                            },
+                            { label: copy.title },
+                        ]}
+                    />
+                    <RegionArticle copy={copy} />
+                </Container>
+            </PublicLayout>
+        );
+    }
 
     if (!page) {
         return (
@@ -45,7 +78,7 @@ export default function AboutShow({
                         content={t('about.metaDescription')}
                     />
                 </Head>
-                <Container className="py-12 sm:py-16">
+                <Container className="py-6 sm:py-8">
                     <Breadcrumb
                         items={[
                             {
@@ -74,7 +107,7 @@ export default function AboutShow({
                 />
             </Head>
 
-            <Container className="py-12 sm:py-16">
+            <Container className="py-6 sm:py-8">
                 <Breadcrumb
                     items={[
                         {
@@ -96,7 +129,7 @@ export default function AboutShow({
                         alt=""
                         width={1200}
                         height={640}
-                        className="mb-10 aspect-[21/9] w-full object-cover bg-navy-100"
+                        className="mb-10 aspect-[21/9] w-full rounded-control object-cover bg-navy-100"
                         onError={(event) => {
                             event.currentTarget.style.display = 'none';
                         }}

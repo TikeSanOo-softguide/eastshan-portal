@@ -1,7 +1,6 @@
 import Breadcrumb from '@/Components/public/Breadcrumb';
 import EmptyState from '@/Components/public/EmptyState';
 import ListSkeleton from '@/Components/public/ListSkeleton';
-import PageHero from '@/Components/public/PageHero';
 import Pagination from '@/Components/public/Pagination';
 import Container from '@/Components/ui/Container';
 import { formatDate } from '@/lib/formatDate';
@@ -42,20 +41,17 @@ export default function SearchIndex({ filters = {}, results }) {
                 />
             </Head>
 
-            <Container className="py-12 sm:py-16">
+            <Container className="py-6 sm:py-8">
                 <Breadcrumb
                     items={[
                         { label: t('nav.home'), href: localizedHref(locale, '/') },
                         { label: t('nav.search') },
                     ]}
                 />
-                <PageHero eyebrow={t('search.eyebrow')} title={t('search.title')}>
-                    {t('search.lead')}
-                </PageHero>
 
                 <form
                     role="search"
-                    className="flex flex-col gap-3 border border-border bg-surface p-4 sm:flex-row"
+                    className="public-panel flex flex-col gap-3 p-4 sm:flex-row sm:items-end sm:p-5"
                     onSubmit={(event) => {
                         event.preventDefault();
                         router.get(
@@ -78,12 +74,12 @@ export default function SearchIndex({ filters = {}, results }) {
                             name="q"
                             value={q}
                             onChange={(event) => setQ(event.target.value)}
-                            className="min-h-11 w-full border-border bg-bg text-sm focus:border-accent focus:ring-accent"
+                            className="min-h-11 w-full rounded-control border border-navy-100 bg-white px-3 text-sm text-text focus:border-accent focus:ring-accent"
                         />
                     </label>
                     <button
                         type="submit"
-                        className="inline-flex min-h-11 items-center justify-center bg-primary px-5 text-sm font-medium text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:self-end"
+                        className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-5 text-sm font-medium text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                         {t('nav.searchSubmit')}
                     </button>

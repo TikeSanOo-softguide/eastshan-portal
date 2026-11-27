@@ -2,7 +2,6 @@ import DesktopNav from '@/Components/public/DesktopNav';
 import SubmenuTabs from '@/Components/public/SubmenuTabs';
 import LanguageSwitcher from '@/Components/public/LanguageSwitcher';
 import MobileNav from '@/Components/public/MobileNav';
-import SearchControl from '@/Components/public/SearchControl';
 import SiteFooter from '@/Components/public/SiteFooter';
 import TopMarquee from '@/Components/public/TopMarquee';
 import { cx } from '@/lib/cx';
@@ -36,20 +35,26 @@ function SiteHeader({
                 'sticky top-0 z-40 overflow-anchor-none transition-colors duration-300',
                 immersive
                     ? 'bg-gradient-to-b from-navy-950/55 to-navy-950/0 text-white hover:bg-primary hover:bg-none'
-                    : 'border-b border-border bg-surface/95 text-text shadow-sm backdrop-blur-md',
+                    : 'group/header bg-surface/95 text-text shadow-sm backdrop-blur-md hover:bg-primary hover:text-white',
             )}
         >
             <TopMarquee />
             <div
                 className={cx(
-                    'relative mx-auto flex w-full max-w-content items-center gap-3 px-4 sm:px-6',
-                    showPrimary ? 'min-h-[4.75rem]' : 'min-h-16',
+                    'relative mx-auto flex w-full max-w-content items-center gap-3 px-4 transition-[min-height,padding] duration-300 sm:px-6',
+                    condensed
+                        ? immersive
+                            ? 'min-h-[4.5rem]'
+                            : 'min-h-[5.25rem] pb-3'
+                        : immersive
+                          ? 'min-h-[5.75rem] sm:min-h-[6.25rem]'
+                          : 'min-h-[6.5rem] pb-3 sm:min-h-[6.75rem]',
                 )}
             >
                 <button
                     type="button"
                     className={cx(
-                        'inline-flex min-h-11 items-center gap-2 rounded-md px-1 text-xs font-medium uppercase tracking-[0.16em] lg:hidden',
+                        'inline-flex min-h-11 items-center gap-2 rounded-md px-1 text-sm font-medium tracking-normal lg:hidden',
                         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                         immersive ? 'hover:bg-white/10' : 'hover:bg-text/5',
                     )}
@@ -64,8 +69,11 @@ function SiteHeader({
                 <Link
                     href={localizedHref(locale, '/')}
                     className={cx(
-                        'absolute left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center',
+                        'absolute left-1/2 inline-flex -translate-x-1/2 items-center transition-[top,transform] duration-300',
                         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                        immersive
+                            ? 'top-1/2 -translate-y-1/2'
+                            : 'top-2 translate-y-0',
                     )}
                 >
                     <img
@@ -73,11 +81,15 @@ function SiteHeader({
                         alt={t('common.appName')}
                         width={1227}
                         height={1282}
-                        className="h-14 w-auto sm:h-16"
+                        className={cx(
+                            'w-auto transition-[height] duration-300',
+                            condensed
+                                ? 'h-12 sm:h-14'
+                                : 'h-16 sm:h-[4.75rem]',
+                        )}
                     />
                 </Link>
                 <div className="ms-auto flex items-center gap-2">
-                    <SearchControl tone={immersive ? 'inverse' : 'default'} />
                     <LanguageSwitcher
                         tone={immersive ? 'inverse' : 'default'}
                     />
@@ -92,12 +104,9 @@ function SiteHeader({
                 )}
                 inert={showPrimary ? undefined : true}
             >
-                <DesktopNav
-                    className="w-full justify-center"
-                    tone={immersive ? 'inverse' : 'default'}
-                />
+                <DesktopNav tone={immersive ? 'inverse' : 'default'} />
             </div>
-            {!immersive ? <SubmenuTabs /> : null}
+            {!immersive ? <SubmenuTabs scrolled={condensed} /> : null}
         </header>
     );
 }

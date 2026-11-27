@@ -9,6 +9,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InfrastructureController;
 use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\LeadershipController;
+use App\Http\Controllers\LiveBroadcastController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SearchController;
@@ -60,7 +61,14 @@ Route::get('/infrastructure/{category}', InfrastructureController::class)
     ->name('infrastructure.category');
 
 Route::get('/news', [NewsController::class, 'index'])->name('news.index');
-Route::get('/gallery', GalleryController::class)->name('gallery.index');
+Route::get('/live-broadcast', LiveBroadcastController::class)->name('live-broadcast.index');
+Route::get('/gallery/{collection}/{id}', [GalleryController::class, 'show'])
+    ->whereIn('collection', ['events', 'visits'])
+    ->whereNumber('id')
+    ->name('gallery.show');
+Route::get('/gallery/{collection?}', GalleryController::class)
+    ->whereIn('collection', ['events', 'visits'])
+    ->name('gallery.index');
 
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{category}', [ArticleController::class, 'index'])
@@ -92,7 +100,10 @@ $stubPages = collect(config('public_pages'))
         'infrastructure/electricity',
         'infrastructure/roads-bridges',
         'news',
+        'live-broadcast',
         'gallery',
+        'gallery/events',
+        'gallery/visits',
         'articles/knowledge',
         'articles/literary',
         'articles/news',
