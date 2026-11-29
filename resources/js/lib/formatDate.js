@@ -4,7 +4,9 @@ export function formatDate(iso, locale) {
     }
 
     try {
-        return new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : locale, {
+        const tag = locale === 'zh' ? 'zh-CN' : locale === 'my' ? 'my-MM' : locale;
+
+        return new Intl.DateTimeFormat(tag, {
             year: 'numeric',
             month: 'short',
             day: 'numeric',

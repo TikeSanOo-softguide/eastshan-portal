@@ -1,4 +1,5 @@
 import Breadcrumb from '@/Components/public/Breadcrumb';
+import OverlayNewsCard from '@/Components/public/OverlayNewsCard';
 import Container from '@/Components/ui/Container';
 import { localizedHref } from '@/lib/navigation';
 import { NEWS_SAMPLES } from '@/lib/newsSamples';
@@ -11,33 +12,6 @@ const CATEGORY_NAV_KEY = {
     literary: 'nav.literary',
     news: 'nav.newsArticles',
 };
-
-function NewsCard({ item, t }) {
-    return (
-        <article className="public-panel group flex h-full flex-col overflow-hidden transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(10,20,51,0.45)]">
-            <div className="relative aspect-[16/10] overflow-hidden bg-navy-50">
-                <img
-                    src={item.image}
-                    alt=""
-                    width={800}
-                    height={500}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
-                />
-            </div>
-
-            <div className="flex flex-1 flex-col gap-2 px-4 py-3 sm:px-5 sm:py-4">
-                <h3 className="font-display text-lg font-normal tracking-tight text-navy-950 transition group-hover:text-navy-900 sm:text-xl">
-                    {t(item.titleKey)}
-                </h3>
-                <p className="line-clamp-3 text-sm leading-6 text-muted">
-                    {t(item.excerptKey)}
-                </p>
-            </div>
-        </article>
-    );
-}
 
 export default function ArticlesIndex({ category = 'knowledge' }) {
     const { t } = useTranslation();
@@ -70,10 +44,18 @@ export default function ArticlesIndex({ category = 'knowledge' }) {
                     {NEWS_SAMPLES.map((item) => (
                         <li key={item.id} className="min-w-0">
                             <Link
-                                href={localizedHref(locale, '/news')}
+                                href={localizedHref(locale, `/news/${item.id}`)}
                                 className="block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                             >
-                                <NewsCard item={item} t={t} />
+                                <OverlayNewsCard
+                                    image={item.image}
+                                    date={item.date}
+                                    categoryLabel={t(
+                                        `articles.categories.${category}`,
+                                    )}
+                                    title={t(item.titleKey)}
+                                    locale={locale}
+                                />
                             </Link>
                         </li>
                     ))}

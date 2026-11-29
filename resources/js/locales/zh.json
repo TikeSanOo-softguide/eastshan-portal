@@ -624,7 +624,10 @@
         "eyebrow": "播出",
         "title": "直播",
         "videoTitle": "视频",
-        "liveTitle": "YouTube 直播"
+        "liveTitle": "YouTube 直播",
+        "onAir": "直播中",
+        "comingSoon": "即将播出",
+        "comingSoonBody": "下一场直播会显示在这里。"
     },
     "news": {
         "metaTitle": "每日新闻",
@@ -633,6 +636,11 @@
         "eyebrow": "动态",
         "title": "每日新闻",
         "readMore": "阅读更多",
+        "categories": {
+            "announcements": "公告",
+            "community": "社区",
+            "services": "服务"
+        },
         "items": [
             {
                 "title": "示例：电力维护",

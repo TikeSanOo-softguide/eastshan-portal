@@ -1,7 +1,12 @@
 /**
  * Static YouTube videos for the Live Broadcast page.
  * Not loaded from the database.
+ *
+ * Set a YouTube video id while a broadcast is on.
+ * Leave null to show the coming-soon stage.
  */
+export const LIVE_NOW = null;
+
 export const LIVE_VIDEOS = [
     { id: 'FWEA_WG--H0', date: '2026-10-31' },
     { id: 'a3sHmm9DFSs', date: '2026-10-31' },

@@ -1,4 +1,5 @@
 import { cx } from '@/lib/cx';
+import { formatDate } from '@/lib/formatDate';
 import { localizedHref } from '@/lib/navigation';
 import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 import { Link, usePage } from '@inertiajs/react';
@@ -91,6 +92,28 @@ function NewsCard({
                         className="mb-3 block h-0.5 w-12 bg-gold-500"
                         aria-hidden="true"
                     />
+                ) : null}
+                {item.published_at || item.category?.name ? (
+                    <p
+                        className={cx(
+                            'font-medium text-gold-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]',
+                            featured ? 'mb-3 text-sm' : 'mb-2 text-xs',
+                        )}
+                    >
+                        {item.published_at ? (
+                            <time dateTime={item.published_at}>
+                                {formatDate(item.published_at, locale)}
+                            </time>
+                        ) : null}
+                        {item.published_at && item.category?.name ? (
+                            <span className="mx-1.5" aria-hidden="true">
+                                ·
+                            </span>
+                        ) : null}
+                        {item.category?.name ? (
+                            <span>{item.category.name}</span>
+                        ) : null}
+                    </p>
                 ) : null}
                 <h3
                     className={cx(

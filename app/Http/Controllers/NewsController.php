@@ -11,4 +11,13 @@ class NewsController extends Controller
     {
         return Inertia::render('Public/News/Index');
     }
+
+    public function show(int $id): Response
+    {
+        abort_unless($id >= 1 && $id <= 9, 404);
+
+        return Inertia::render('Public/News/Show', [
+            'id' => $id,
+        ]);
+    }
 }

@@ -43,6 +43,8 @@ class PublicLocaleRoutesTest extends TestCase
             }
         }
 
+        $this->get('/news/1')->assertOk();
+        $this->get('/news/99')->assertNotFound();
         $this->get('/en/news')->assertRedirect('/news');
         $this->get('/my/news')->assertRedirect('/news');
         $this->get('/zh/news')->assertRedirect('/news');

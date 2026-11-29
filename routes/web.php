@@ -61,6 +61,9 @@ Route::get('/infrastructure/{category}', InfrastructureController::class)
     ->name('infrastructure.category');
 
 Route::get('/news', [NewsController::class, 'index'])->name('news.index');
+Route::get('/news/{id}', [NewsController::class, 'show'])
+    ->whereNumber('id')
+    ->name('news.show');
 Route::get('/live-broadcast', LiveBroadcastController::class)->name('live-broadcast.index');
 Route::get('/gallery/{collection}/{id}', [GalleryController::class, 'show'])
     ->whereIn('collection', ['events', 'visits'])

@@ -624,7 +624,10 @@
         "eyebrow": "Broadcast",
         "title": "Live Broadcast",
         "videoTitle": "Video",
-        "liveTitle": "YouTube Live"
+        "liveTitle": "YouTube Live",
+        "onAir": "Live",
+        "comingSoon": "Coming soon",
+        "comingSoonBody": "The next live broadcast will appear in this space."
     },
     "news": {
         "metaTitle": "Daily News",
@@ -633,6 +636,11 @@
         "eyebrow": "Updates",
         "title": "Daily News",
         "readMore": "Read more",
+        "categories": {
+            "announcements": "Announcements",
+            "community": "Community",
+            "services": "Services"
+        },
         "items": [
             {
                 "title": "Sample: Power maintenance",

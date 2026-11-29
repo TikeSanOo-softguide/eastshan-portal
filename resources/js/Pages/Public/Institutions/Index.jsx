@@ -14,11 +14,30 @@ import {
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Building2, Search, Users } from 'lucide-react';
+import {
+    ArrowUpRight,
+    Briefcase,
+    Building2,
+    Landmark,
+    MapPin,
+    Network,
+    Users,
+} from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+const TYPE_META = {
+    special_region: Landmark,
+    department: Network,
+    office: Briefcase,
+};
+
+function typeIcon(value) {
+    return TYPE_META[value] ?? Building2;
+}
+
 function InstitutionCard({ item, locale, t, index, reduced }) {
+    const TypeIcon = typeIcon(item.type);
     const leaders = item.leaders_count ?? 0;
     const units = item.children_count ?? 0;
 
@@ -32,71 +51,63 @@ function InstitutionCard({ item, locale, t, index, reduced }) {
             <Link
                 href={localizedHref(locale, `/institutions/${item.slug}`)}
                 className={cx(
-                    'public-panel group relative flex h-full flex-col overflow-hidden',
-                    'transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(10,20,51,0.45)]',
+                    'group relative flex h-full flex-col overflow-hidden rounded-control bg-white',
+                    'shadow-[0_10px_28px_-20px_rgba(10,20,51,0.35)] ring-1 ring-navy-100',
+                    'transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-18px_rgba(10,20,51,0.28)]',
                     'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                     'motion-reduce:transition-none motion-reduce:hover:translate-y-0',
                 )}
             >
-                <div className="flex items-start gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
-                    <div
-                        className={cx(
-                            'flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl',
-                            'bg-navy-50 ring-1 ring-navy-100',
-                        )}
-                    >
-                        {item.logo ? (
-                            <img
-                                src={item.logo}
-                                alt=""
-                                width={112}
-                                height={112}
-                                loading="lazy"
-                                decoding="async"
-                                className="size-full object-cover"
-                            />
-                        ) : (
-                            <Building2
-                                className="size-6 text-navy-700/70"
+                <div className="flex flex-1 flex-col px-5 pb-5 pt-5 sm:px-6">
+                    <div className="flex items-start gap-4">
+                        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white text-navy-900 ring-1 ring-navy-100">
+                            <TypeIcon className="size-6" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                            <p className="text-xs font-semibold tracking-wide text-navy-500">
+                                {t(`institutions.types.${item.type}`)}
+                            </p>
+                            <h2 className="mt-1 line-clamp-2 font-display text-xl font-normal tracking-tight text-navy-950 transition group-hover:text-navy-800 sm:text-[1.35rem]">
+                                {item.name}
+                            </h2>
+                        </div>
+                    </div>
+
+                    <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-navy-700/80">
+                        <MapPin
+                            className="mt-1 size-4 shrink-0 text-navy-400"
+                            aria-hidden="true"
+                        />
+                        <span className="line-clamp-2">
+                            {item.address || t('institutions.noAddress')}
+                        </span>
+                    </p>
+
+                    <div className="mt-5 flex items-center gap-3 border-t border-navy-100 pt-4">
+                        <span className="inline-flex items-center gap-1.5 text-xs text-navy-700">
+                            <Users
+                                className="size-3.5 text-navy-500"
                                 aria-hidden="true"
                             />
-                        )}
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                        <span className="text-xs font-medium text-accent">
-                            {t(`institutions.types.${item.type}`)}
-                        </span>
-                        <h2 className="mt-2 font-display text-xl font-normal tracking-tight text-navy-950 transition group-hover:text-navy-800 sm:text-[1.35rem]">
-                            {item.name}
-                        </h2>
-                    </div>
-                </div>
-
-                <div className="flex flex-1 flex-col px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
-                    {item.address ? (
-                        <p className="line-clamp-2 text-sm leading-6 text-muted">
-                            {item.address}
-                        </p>
-                    ) : (
-                        <p className="text-sm leading-6 text-muted/80">
-                            {t('institutions.noAddress')}
-                        </p>
-                    )}
-
-                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-navy-50 pt-4">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-navy-700/80">
-                            <Users className="size-3.5" aria-hidden="true" />
                             {t('institutions.leadersCount', { count: leaders })}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-navy-700/80">
-                            <Building2 className="size-3.5" aria-hidden="true" />
+                        <span
+                            className="h-3 w-px bg-navy-200"
+                            aria-hidden="true"
+                        />
+                        <span className="inline-flex items-center gap-1.5 text-xs text-navy-700">
+                            <Building2
+                                className="size-3.5 text-navy-500"
+                                aria-hidden="true"
+                            />
                             {t('institutions.unitsCount', { count: units })}
                         </span>
-                        <span className="ms-auto inline-flex items-center gap-1 text-xs font-medium text-navy-900 opacity-70 transition group-hover:opacity-100">
-                            {t('institutions.viewProfile')}
+                        <span className="ms-auto flex size-8 items-center justify-center rounded-full bg-white text-navy-900 ring-1 ring-navy-200 transition group-hover:bg-navy-950 group-hover:text-white group-hover:ring-navy-950">
+                            <span className="sr-only">
+                                {t('institutions.viewProfile')}
+                            </span>
                             <ArrowUpRight
-                                className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                className="size-4"
                                 aria-hidden="true"
                             />
                         </span>
@@ -115,17 +126,15 @@ export default function InstitutionsIndex({
     const { t } = useTranslation();
     const locale = usePage().props.locale ?? 'my';
     const reduced = usePrefersReducedMotion();
-    const [q, setQ] = useState(filters.q ?? '');
     const [type, setType] = useState(filters.type ?? '');
     const [loading, setLoading] = useState(false);
     const items = institutions?.data ?? [];
 
-    const hasFilters = Boolean((filters.q ?? '') || (filters.type ?? ''));
+    const hasFilters = Boolean(filters.type ?? '');
 
     useEffect(() => {
-        setQ(filters.q ?? '');
         setType(filters.type ?? '');
-    }, [filters.q, filters.type]);
+    }, [filters.type]);
 
     useEffect(() => {
         const offStart = router.on('start', () => setLoading(true));
@@ -137,15 +146,10 @@ export default function InstitutionsIndex({
         };
     }, []);
 
-    const applyFilters = (next = {}) => {
+    const applyFilters = (nextType = '') => {
         router.get(
             localizedHref(locale, '/institutions'),
-            {
-                q: next.q ?? q,
-                type: Object.prototype.hasOwnProperty.call(next, 'type')
-                    ? next.type
-                    : type,
-            },
+            nextType ? { type: nextType } : {},
             {
                 preserveState: true,
                 preserveScroll: true,
@@ -186,89 +190,47 @@ export default function InstitutionsIndex({
                         ]}
                     />
 
-                    <div className="space-y-4">
-                        <form
-                            className="flex flex-col gap-3 sm:flex-row sm:items-center"
-                            onSubmit={(event) => {
-                                event.preventDefault();
-                                applyFilters();
-                            }}
-                        >
-                            <label className="relative min-w-0 flex-1">
-                                <span className="sr-only">
-                                    {t('institutions.searchLabel')}
-                                </span>
-                                <Search
-                                    className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-navy-500/70"
-                                    aria-hidden="true"
-                                />
-                                <input
-                                    type="search"
-                                    value={q}
-                                    onChange={(event) =>
-                                        setQ(event.target.value)
-                                    }
-                                    placeholder={t('institutions.searchLabel')}
-                                    className="min-h-11 w-full rounded-control border-0 bg-white pe-3 ps-10 text-sm text-navy-950 shadow-[0_8px_24px_-16px_rgba(10,20,51,0.35)] placeholder:text-navy-500/55 focus:ring-2 focus:ring-accent"
-                                />
-                            </label>
-                            <button
-                                type="submit"
-                                className="inline-flex min-h-11 items-center justify-center rounded-control bg-navy-900 px-5 text-sm font-medium text-white transition hover:bg-navy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                            >
-                                {t('institutions.apply')}
-                            </button>
-                        </form>
+                    <div
+                        className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                        role="group"
+                        aria-label={t('institutions.typeLabel')}
+                    >
+                        {typeChips.map((chip) => {
+                            const active = type === chip.value;
 
-                        <div
-                            className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                            role="group"
-                            aria-label={t('institutions.typeLabel')}
-                        >
-                            {typeChips.map((chip) => {
-                                const active = type === chip.value;
-
-                                return (
-                                    <button
-                                        key={chip.value || 'all'}
-                                        type="button"
-                                        onClick={() => {
-                                            setType(chip.value);
-                                            applyFilters({ type: chip.value });
-                                        }}
-                                        className={cx(
-                                            'relative inline-flex shrink-0 items-center px-3 py-1.5 text-sm tracking-normal transition-colors',
-                                            'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-                                            active
-                                                ? 'font-semibold text-accent'
-                                                : 'font-medium text-primary/65 hover:text-accent',
-                                        )}
-                                        aria-pressed={active}
-                                    >
-                                        {chip.label}
-                                        {active ? (
-                                            <span
-                                                aria-hidden="true"
-                                                className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-accent"
-                                            />
-                                        ) : null}
-                                    </button>
-                                );
-                            })}
-                            {hasFilters ? (
+                            return (
                                 <button
+                                    key={chip.value || 'all'}
                                     type="button"
                                     onClick={() => {
-                                        setQ('');
-                                        setType('');
-                                        applyFilters({ q: '', type: '' });
+                                        setType(chip.value);
+                                        applyFilters(chip.value);
                                     }}
-                                    className="ms-2 shrink-0 text-sm font-medium text-primary/65 underline-offset-4 hover:text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                                    className={cx(
+                                        'inline-flex shrink-0 items-center rounded-full border px-3.5 py-1.5 text-sm transition',
+                                        'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                                        active
+                                            ? 'border-navy-950 bg-navy-950 font-semibold text-white shadow-[0_10px_22px_-14px_rgba(10,20,51,0.85)]'
+                                            : 'border-gold-200 bg-white font-medium text-navy-900 hover:border-gold-400 hover:bg-gold-50',
+                                    )}
+                                    aria-pressed={active}
                                 >
-                                    {t('institutions.clearFilters')}
+                                    {chip.label}
                                 </button>
-                            ) : null}
-                        </div>
+                            );
+                        })}
+                        {hasFilters ? (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setType('');
+                                    applyFilters('');
+                                }}
+                                className="inline-flex shrink-0 items-center rounded-full border border-navy-200 bg-navy-50 px-3.5 py-1.5 text-sm font-medium text-navy-800 transition hover:border-navy-300 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            >
+                                {t('institutions.clearFilters')}
+                            </button>
+                        ) : null}
                     </div>
 
                     <div className="mt-5" aria-busy={loading}>
