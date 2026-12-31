@@ -113,7 +113,7 @@ const SOCIALS = [
         id: 'mongla',
         labelKey: 'home.connected.items.mongla',
         href: 'https://www.facebook.com/',
-        color: '#0A1433',
+        color: 'rgb(var(--primary))',
         Icon: NewsIcon,
     },
 ];
@@ -318,7 +318,7 @@ export default function ConnectedToSR4() {
                                         'px-2 sm:px-3',
                                         'transition duration-300 ease-out',
                                         'hover:-translate-y-0.5 hover:border-navy-900/15',
-                                        'hover:shadow-[0_14px_28px_-18px_rgba(10,20,51,0.35)]',
+                                        'hover:shadow-[0_14px_28px_-18px_rgba(0,51,102,0.35)]',
                                         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                                     )}
                                 >

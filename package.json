@@ -40,6 +40,7 @@
         "i18next": "^26.4.4",
         "lucide-react": "^1.55.0",
         "react-i18next": "^17.0.16",
-        "recharts": "^3.10.1"
+        "recharts": "^3.10.1",
+        "three": "^0.160.0"
     }
 }

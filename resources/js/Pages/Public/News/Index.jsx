@@ -1,4 +1,5 @@
 import Breadcrumb from '@/Components/public/Breadcrumb';
+import NewsRoom from '@/Components/public/news/NewsRoom';
 import OverlayNewsCard from '@/Components/public/OverlayNewsCard';
 import Container from '@/Components/ui/Container';
 import { localizedHref } from '@/lib/navigation';
@@ -20,6 +21,8 @@ export default function NewsIndex() {
                     content={t('news.metaDescription')}
                 />
             </Head>
+
+            <NewsRoom locale={locale} />
 
             <Container className="py-6 sm:py-8">
                 <Breadcrumb

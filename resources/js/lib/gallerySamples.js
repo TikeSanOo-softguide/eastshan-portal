@@ -1,11 +1,14 @@
 /**
  * Local copies of Official White House gallery photos (sample preview).
  * Source: https://www.whitehouse.gov/gallery/
+ * WebP variants are generated from the original files in this folder.
  */
 export const GALLERY_SAMPLES = [
     {
         id: 1,
-        src: '/images/gallery/wh-01.jpg',
+        src: '/images/gallery/wh-01.webp',
+        width: 1400,
+        height: 933,
         titleKey: 'gallery.items.0.title',
         creditKey: 'gallery.credit',
         collection: 'events',
@@ -13,7 +16,9 @@ export const GALLERY_SAMPLES = [
     },
     {
         id: 2,
-        src: '/images/gallery/wh-02.jpg',
+        src: '/images/gallery/wh-02.webp',
+        width: 1400,
+        height: 933,
         titleKey: 'gallery.items.1.title',
         creditKey: 'gallery.credit',
         collection: 'events',
@@ -21,7 +26,9 @@ export const GALLERY_SAMPLES = [
     },
     {
         id: 3,
-        src: '/images/gallery/wh-03.jpg',
+        src: '/images/gallery/wh-03.webp',
+        width: 1400,
+        height: 933,
         titleKey: 'gallery.items.2.title',
         creditKey: 'gallery.credit',
         collection: 'visits',
@@ -29,7 +36,9 @@ export const GALLERY_SAMPLES = [
     },
     {
         id: 4,
-        src: '/images/gallery/wh-04.jpg',
+        src: '/images/gallery/wh-04.webp',
+        width: 1400,
+        height: 933,
         titleKey: 'gallery.items.3.title',
         creditKey: 'gallery.credit',
         collection: 'visits',
@@ -37,7 +46,9 @@ export const GALLERY_SAMPLES = [
     },
     {
         id: 5,
-        src: '/images/gallery/wh-05.jpg',
+        src: '/images/gallery/wh-05.webp',
+        width: 1400,
+        height: 933,
         titleKey: 'gallery.items.4.title',
         creditKey: 'gallery.credit',
         collection: 'visits',
@@ -45,7 +56,9 @@ export const GALLERY_SAMPLES = [
     },
     {
         id: 6,
-        src: '/images/gallery/wh-06.jpg',
+        src: '/images/gallery/wh-06.webp',
+        width: 1400,
+        height: 933,
         titleKey: 'gallery.items.5.title',
         creditKey: 'gallery.credit',
         collection: 'events',
@@ -53,7 +66,9 @@ export const GALLERY_SAMPLES = [
     },
     {
         id: 7,
-        src: '/images/gallery/wh-07.jpg',
+        src: '/images/gallery/wh-07.webp',
+        width: 1400,
+        height: 933,
         titleKey: 'gallery.items.6.title',
         creditKey: 'gallery.credit',
         collection: 'events',
@@ -61,7 +76,9 @@ export const GALLERY_SAMPLES = [
     },
     {
         id: 8,
-        src: '/images/gallery/wh-08.jpg',
+        src: '/images/gallery/wh-08.webp',
+        width: 933,
+        height: 1400,
         titleKey: 'gallery.items.7.title',
         creditKey: 'gallery.credit',
         collection: 'events',
@@ -69,7 +86,9 @@ export const GALLERY_SAMPLES = [
     },
     {
         id: 9,
-        src: '/images/gallery/wh-09.jpg',
+        src: '/images/gallery/wh-09.webp',
+        width: 1400,
+        height: 933,
         titleKey: 'gallery.items.8.title',
         creditKey: 'gallery.credit',
         collection: 'visits',
@@ -77,7 +96,9 @@ export const GALLERY_SAMPLES = [
     },
     {
         id: 10,
-        src: '/images/gallery/wh-10.jpg',
+        src: '/images/gallery/wh-10.webp',
+        width: 1400,
+        height: 933,
         titleKey: 'gallery.items.9.title',
         creditKey: 'gallery.credit',
         collection: 'visits',

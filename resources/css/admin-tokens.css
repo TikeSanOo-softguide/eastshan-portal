@@ -16,9 +16,9 @@
     --danger: 220 69 69;
     --danger-hover: 195 59 59;
     --info: 57 120 213;
-    --primary-hover: 33 71 76;
-    --focus: 23 50 54;
-    --sidebar: 23 50 54;
+    --primary-hover: 0 34 68;
+    --focus: 0 51 102;
+    --sidebar: 0 51 102;
     --sidebar-muted: 186 201 201;
     --icon-sm: 1rem;
     --icon-md: 1.25rem;
@@ -39,19 +39,19 @@
 
 html.admin-theme {
     color-scheme: light;
-    accent-color: #173236;
+    accent-color: #003366;
     --bg: 245 247 248;
     --surface: 255 255 255;
     --surface-muted: 248 250 250;
     --text: 23 37 37;
     --muted: 104 119 119;
     --border: 229 233 233;
-    --primary: 23 50 54;
-    --primary-hover: 33 71 76;
+    --primary: 0 51 102;
+    --primary-hover: 0 34 68;
     --on-primary: 255 255 255;
-    --accent: 23 50 54;
-    --focus: 23 50 54;
-    --sidebar: 23 50 54;
+    --accent: 0 51 102;
+    --focus: 0 51 102;
+    --sidebar: 0 51 102;
     --sidebar-muted: 186 201 201;
     --success: 22 163 106;
     --warning: 233 154 39;
@@ -65,19 +65,19 @@ html.admin-theme {
 
 html.admin-theme.dark {
     color-scheme: dark;
-    accent-color: #7eb8be;
+    accent-color: #336699;
     --bg: 14 23 24;
     --surface: 23 33 34;
     --surface-muted: 30 42 44;
     --text: 244 247 247;
     --muted: 159 176 176;
     --border: 44 60 62;
-    --primary: 42 106 114;
-    --primary-hover: 52 128 136;
+    --primary: 51 102 153;
+    --primary-hover: 38 76 115;
     --on-primary: 255 255 255;
-    --accent: 126 184 190;
-    --focus: 126 184 190;
-    --sidebar: 10 18 19;
+    --accent: 51 102 153;
+    --focus: 51 102 153;
+    --sidebar: 0 38 77;
     --sidebar-muted: 168 184 184;
     --success: 60 187 132;
     --warning: 232 168 74;

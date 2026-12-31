@@ -10,10 +10,11 @@
 .light {
     --bg: 248 250 252;
     --surface: 255 255 255;
-    --text: 10 20 51;
+    --text: 0 51 102;
     --muted: 71 85 105;
     --border: 226 232 240;
-    --primary: 10 20 51;
+    --primary: 0 51 102;
+    --primary-hover: 0 34 68;
     --on-primary: 255 255 255;
     --accent: 184 151 90;
     --font-sans:
@@ -33,7 +34,8 @@
     --text: 248 250 252;
     --muted: 203 213 225;
     --border: 51 65 85;
-    --primary: 59 76 114;
+    --primary: 51 102 153;
+    --primary-hover: 38 76 115;
     --on-primary: 255 255 255;
     --accent: 196 169 114;
 }
@@ -81,7 +83,7 @@ html[lang='zh-CN'] {
 
 @layer components {
     .public-panel {
-        @apply rounded-control bg-white shadow-[0_14px_36px_-24px_rgba(10,20,51,0.5)];
+        @apply rounded-control bg-white shadow-[0_14px_36px_-24px_rgba(0,51,102,0.5)];
     }
 
     .admin-input {
@@ -141,5 +143,62 @@ html[lang='zh-CN'] {
 
     .admin-row-action {
         @apply inline-flex min-h-9 items-center gap-1 rounded-control px-2 text-body text-primary transition duration-fast ease-standard hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+    }
+}
+
+@keyframes gallery-rise {
+    from {
+        transform: translateY(105%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+.gallery-rise {
+    animation: gallery-rise 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-rise {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+@keyframes leaders-word-in {
+    from {
+        opacity: 0;
+        filter: blur(0.14em);
+        transform: translateY(0.9em);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+.leaders-animated .leaders-word {
+    display: inline-block;
+    line-height: inherit;
+}
+
+.leaders-animated[data-play='pending'] .leaders-word {
+    opacity: 0;
+}
+
+.leaders-animated[data-play='on'] .leaders-word {
+    animation: leaders-word-in 1000ms cubic-bezier(0.22, 0.61, 0.36, 1)
+        backwards;
+    animation-delay: var(--leaders-word-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .leaders-animated .leaders-word {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
     }
 }

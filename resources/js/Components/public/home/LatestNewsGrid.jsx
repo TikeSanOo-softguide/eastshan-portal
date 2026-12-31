@@ -57,7 +57,7 @@ function NewsCard({
             href={localizedHref(locale, item.href || '/news')}
             className={cx(
                 'group relative block h-full w-full overflow-hidden rounded-[12px] bg-navy-900',
-                'shadow-[0_18px_50px_-20px_rgba(10,20,51,0.55)]',
+                'shadow-[0_18px_50px_-20px_rgba(0,51,102,0.55)]',
                 'ring-1 ring-black/10',
                 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                 className,

@@ -52,8 +52,8 @@ function InstitutionCard({ item, locale, t, index, reduced }) {
                 href={localizedHref(locale, `/institutions/${item.slug}`)}
                 className={cx(
                     'group relative flex h-full flex-col overflow-hidden rounded-control bg-white',
-                    'shadow-[0_10px_28px_-20px_rgba(10,20,51,0.35)] ring-1 ring-navy-100',
-                    'transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-18px_rgba(10,20,51,0.28)]',
+                    'shadow-[0_10px_28px_-20px_rgba(0,51,102,0.35)] ring-1 ring-navy-100',
+                    'transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-18px_rgba(0,51,102,0.28)]',
                     'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                     'motion-reduce:transition-none motion-reduce:hover:translate-y-0',
                 )}
@@ -210,7 +210,7 @@ export default function InstitutionsIndex({
                                         'inline-flex shrink-0 items-center rounded-full border px-3.5 py-1.5 text-sm transition',
                                         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                                         active
-                                            ? 'border-navy-950 bg-navy-950 font-semibold text-white shadow-[0_10px_22px_-14px_rgba(10,20,51,0.85)]'
+                                            ? 'border-navy-950 bg-navy-950 font-semibold text-white shadow-[0_10px_22px_-14px_rgba(0,51,102,0.85)]'
                                             : 'border-gold-200 bg-white font-medium text-navy-900 hover:border-gold-400 hover:bg-gold-50',
                                     )}
                                     aria-pressed={active}

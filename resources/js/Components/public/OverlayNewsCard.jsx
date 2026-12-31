@@ -8,7 +8,10 @@ export default function OverlayNewsCard({
     locale,
 }) {
     return (
-        <article className="group relative flex h-full min-h-[16rem] flex-col justify-end overflow-hidden rounded-[12px] bg-navy-900 shadow-[0_18px_50px_-20px_rgba(10,20,51,0.55)] ring-1 ring-black/10 transition duration-300 ease-out hover:-translate-y-0.5">
+        <article
+            data-news-card
+            className="group relative flex h-full min-h-[16rem] flex-col justify-end overflow-hidden rounded-[12px] bg-primary shadow-[0_18px_40px_-24px_rgba(0,51,102,0.45)] transition duration-300 ease-out hover:-translate-y-0.5"
+        >
             <img
                 src={image}
                 alt=""
@@ -19,7 +22,7 @@ export default function OverlayNewsCard({
                 className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
             <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/10"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-hover via-primary/70 to-primary/10"
                 aria-hidden="true"
             />
             <div className="relative p-4 sm:p-5">
@@ -30,7 +33,7 @@ export default function OverlayNewsCard({
                     </span>
                     <span>{categoryLabel}</span>
                 </p>
-                <h3 className="mt-2 line-clamp-2 font-display text-lg font-medium leading-snug text-white sm:text-xl">
+                <h3 className="mt-2 font-display text-lg font-medium leading-snug text-white sm:text-xl">
                     {title}
                 </h3>
             </div>

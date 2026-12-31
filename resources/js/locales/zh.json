@@ -141,6 +141,9 @@
             "prev": "上一位",
             "next": "下一位",
             "viewAll": "查看全部领导层",
+            "headline": "由每天并肩服务的人共同建设",
+            "tenure": "自 2020 年起与东山门户同行",
+            "selectLeader": "显示{{name}}",
             "items": [
                 {
                     "name": "昂敏",
@@ -171,6 +174,16 @@
                     "name": "妙丹",
                     "role": "社区联络员",
                     "quote": "本节采用合作伙伴证言式布局：一张肖像、一种声音，并可滚动到下一位。"
+                },
+                {
+                    "name": "钦珊达",
+                    "role": "卫生服务主任",
+                    "quote": "她致力于让每个村庄都能便捷获取诊所与健康信息。"
+                },
+                {
+                    "name": "昂觉",
+                    "role": "数字服务负责人",
+                    "quote": "他相信技术应让公共服务对每个人都更简单，而不是更复杂。"
                 }
             ]
         },
@@ -581,14 +594,16 @@
         }
     },
     "footer": {
-        "aboutTitle": "关于本示例网站",
-        "aboutBody": "以下为占位说明，并不介绍真实机构、真实人物或真实事件。",
+        "aboutTitle": "关于东山门户",
+        "aboutBody": "东山公共门户预览。此处展示的内容均为示例，不代表真实机构、真实人物或真实事件。",
+        "tagline": "公共信息门户",
         "quickLinks": "快速链接",
         "contactTitle": "联系",
         "address": "示例市民广场，东山（非真实地址）",
         "phone": "+95 1 000 0000",
         "email": "contact@example.com",
-        "copyright": "© {{year}} 东山门户。示例网站。"
+        "backToTop": "返回顶部",
+        "copyright": "© {{year}} 东山门户。示例门户。"
     },
     "gallery": {
         "metaTitle": "图库",
@@ -600,22 +615,65 @@
         "resultsCount": "共 {{count}} 张照片",
         "close": "关闭",
         "credit": "Official White House Photo",
+        "hall": {
+            "label": "3D 图库大厅",
+            "loading": "正在加载图库…",
+            "kicker": "东山门户 · 图片图库",
+            "headingAll": "图库",
+            "exploreAll": "浏览全部照片",
+            "walkHint1": "滚动或拖动以浏览大厅",
+            "walkHint2": "点击照片查看近景",
+            "focusHint1": "点击照片打开详情",
+            "focusHint2": "按 Esc 或点击空白处返回",
+            "openPill": "打开照片",
+            "viewLabel": "图库视图",
+            "galleryView": "图库",
+            "listView": "列表",
+            "previous": "上一张照片",
+            "next": "下一张照片",
+            "fallback": "此设备无法显示 3D 图库，已切换为照片列表。"
+        },
+        "detailCollection": "合集",
+        "detailCredit": "图片来源",
+        "detailNote": "东山门户图库的示例照片。",
+        "backToGallery": "返回图库",
+        "moreFromCollection": "同一合集的其他照片",
         "collections": {
             "all": "全部",
             "events": "活动",
             "visits": "出行"
         },
         "items": [
-            { "title": "椭圆形办公室签署" },
-            { "title": "宴会厅钢梁仪式" },
-            { "title": "林肯纪念堂讲话" },
-            { "title": "空军一号抵达" },
-            { "title": "海军陆战队一号起飞" },
-            { "title": "椭圆形办公室会见" },
-            { "title": "红厅采访" },
-            { "title": "白宫万圣节" },
-            { "title": "安德鲁斯基地出发" },
-            { "title": "登上空军一号" }
+            {
+                "title": "椭圆形办公室签署"
+            },
+            {
+                "title": "宴会厅钢梁仪式"
+            },
+            {
+                "title": "林肯纪念堂讲话"
+            },
+            {
+                "title": "空军一号抵达"
+            },
+            {
+                "title": "海军陆战队一号起飞"
+            },
+            {
+                "title": "椭圆形办公室会见"
+            },
+            {
+                "title": "红厅采访"
+            },
+            {
+                "title": "白宫万圣节"
+            },
+            {
+                "title": "安德鲁斯基地出发"
+            },
+            {
+                "title": "登上空军一号"
+            }
         ]
     },
     "liveBroadcast": {
@@ -627,7 +685,16 @@
         "liveTitle": "YouTube 直播",
         "onAir": "直播中",
         "comingSoon": "即将播出",
-        "comingSoonBody": "下一场直播会显示在这里。"
+        "comingSoonBody": "下一场直播会显示在这里。",
+        "archiveTitle": "最新播出",
+        "archiveLead": "新闻影片与公开说明视频。",
+        "view": "查看",
+        "close": "关闭",
+        "categories": {
+            "news": "新闻",
+            "guide": "指南",
+            "community": "社区"
+        }
     },
     "news": {
         "metaTitle": "每日新闻",
@@ -635,6 +702,10 @@
         "rssTitle": "东山门户订阅",
         "eyebrow": "动态",
         "title": "每日新闻",
+        "room": {
+            "stripLabel": "每日新闻图片",
+            "hint": "拖动或滚动浏览新闻"
+        },
         "readMore": "阅读更多",
         "categories": {
             "announcements": "公告",
@@ -651,7 +722,7 @@
                 "excerpt": "河上通道维修仍在进行。高峰时段请预留额外通行时间。司机可改走绕行路线，最新情况见本页说明。全文另外写明具体时间、受影响的地点，以及需要提前准备的事项。打开通知即可看到完整安排。"
             },
             {
-                "title": "示例：新学期开学",
+                "title": "区内各学校分别举行迎接新年的仪式",
                 "excerpt": "新学期将于下周一开始。开放时间与联系方式可在教育页面查看。家长可提前准备到校时间和学校要求的材料。全文另外写明具体时间、受影响的地点，以及需要提前准备的事项。打开通知即可看到完整安排。"
             },
             {

@@ -141,6 +141,9 @@
             "prev": "Previous leader",
             "next": "Next leader",
             "viewAll": "View all leadership",
+            "headline": "Eastshan Portal is built by people who serve each day",
+            "tenure": "Serving with Eastshan Portal since 2020",
+            "selectLeader": "Show {{name}}",
             "items": [
                 {
                     "name": "U Aung Min",
@@ -171,6 +174,16 @@
                     "name": "Ko Myo Than",
                     "role": "Community Liaison",
                     "quote": "This section mirrors a partner-testimonial layout: one portrait, one voice, and room to scroll to the next."
+                },
+                {
+                    "name": "Daw Khin Sandar",
+                    "role": "Director of Health Services",
+                    "quote": "She works to make clinic and health information easy to reach from every village."
+                },
+                {
+                    "name": "Ko Aung Kyaw",
+                    "role": "Digital Services Lead",
+                    "quote": "He believes technology should make public services simpler for everyone, not harder."
                 }
             ]
         },
@@ -581,14 +594,16 @@
         }
     },
     "footer": {
-        "aboutTitle": "About this sample site",
-        "aboutBody": "Placeholder text for a public portal. It does not describe a real office, a real person, or a real event.",
+        "aboutTitle": "About Eastshan Portal",
+        "aboutBody": "A preview of the Eastshan public portal. Content on this site is sample material and does not represent a real office, person, or event.",
+        "tagline": "Public Information Portal",
         "quickLinks": "Quick links",
         "contactTitle": "Contact",
         "address": "Sample Civic Square, Eastshan (placeholder address)",
         "phone": "+95 1 000 0000",
         "email": "contact@example.com",
-        "copyright": "© {{year}} Eastshan Portal. Sample site."
+        "backToTop": "Back to top",
+        "copyright": "© {{year}} Eastshan Portal. Sample portal."
     },
     "gallery": {
         "metaTitle": "Gallery",
@@ -600,22 +615,65 @@
         "resultsCount": "{{count}} photos",
         "close": "Close",
         "credit": "Official White House Photo",
+        "hall": {
+            "label": "3D gallery hall",
+            "loading": "Loading gallery…",
+            "kicker": "Eastshan Portal · Photo Gallery",
+            "headingAll": "The Gallery",
+            "exploreAll": "Explore all photos",
+            "walkHint1": "Scroll or drag to walk around",
+            "walkHint2": "Click a photo to look closer",
+            "focusHint1": "Click the photo to open it",
+            "focusHint2": "Esc or click away to step back",
+            "openPill": "Open the photo",
+            "viewLabel": "Gallery view",
+            "galleryView": "Gallery",
+            "listView": "List",
+            "previous": "Previous photo",
+            "next": "Next photo",
+            "fallback": "The 3D gallery is not available on this device. Showing the photo list instead."
+        },
+        "detailCollection": "Collection",
+        "detailCredit": "Credit",
+        "detailNote": "Sample photograph from the Eastshan Portal gallery.",
+        "backToGallery": "Back to gallery",
+        "moreFromCollection": "More from this collection",
         "collections": {
             "all": "All",
             "events": "Events",
             "visits": "Visits"
         },
         "items": [
-            { "title": "Oval Office signing" },
-            { "title": "Ballroom steel ceremony" },
-            { "title": "Lincoln Memorial remarks" },
-            { "title": "Air Force One arrival" },
-            { "title": "Marine One departure" },
-            { "title": "Oval Office meeting" },
-            { "title": "Red Room interview" },
-            { "title": "Halloween at the White House" },
-            { "title": "Joint Base Andrews departure" },
-            { "title": "Boarding Air Force One" }
+            {
+                "title": "Oval Office signing"
+            },
+            {
+                "title": "Ballroom steel ceremony"
+            },
+            {
+                "title": "Lincoln Memorial remarks"
+            },
+            {
+                "title": "Air Force One arrival"
+            },
+            {
+                "title": "Marine One departure"
+            },
+            {
+                "title": "Oval Office meeting"
+            },
+            {
+                "title": "Red Room interview"
+            },
+            {
+                "title": "Halloween at the White House"
+            },
+            {
+                "title": "Joint Base Andrews departure"
+            },
+            {
+                "title": "Boarding Air Force One"
+            }
         ]
     },
     "liveBroadcast": {
@@ -627,7 +685,16 @@
         "liveTitle": "YouTube Live",
         "onAir": "Live",
         "comingSoon": "Coming soon",
-        "comingSoonBody": "The next live broadcast will appear in this space."
+        "comingSoonBody": "The next live broadcast will appear in this space.",
+        "archiveTitle": "Latest broadcasts",
+        "archiveLead": "News films and public briefings from the channel.",
+        "view": "View",
+        "close": "Close",
+        "categories": {
+            "news": "News",
+            "guide": "Guide",
+            "community": "Community"
+        }
     },
     "news": {
         "metaTitle": "Daily News",
@@ -635,6 +702,10 @@
         "rssTitle": "Eastshan Portal feed",
         "eyebrow": "Updates",
         "title": "Daily News",
+        "room": {
+            "stripLabel": "Daily news images",
+            "hint": "Drag or scroll to slide through the news"
+        },
         "readMore": "Read more",
         "categories": {
             "announcements": "Announcements",
@@ -651,7 +722,7 @@
                 "excerpt": "Repair crews continue work on the river crossing. Expect short delays during peak travel hours this week. Drivers can use the diversion, and the latest status is on this page."
             },
             {
-                "title": "Sample: School term opens",
+                "title": "Schools across the region each hold ceremonies to welcome the new year",
                 "excerpt": "The new term begins next Monday. Families can review opening hours and contact details on the education pages. Parents can prepare arrival times and the papers schools will ask for."
             },
             {

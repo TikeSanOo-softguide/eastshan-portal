@@ -49,7 +49,7 @@ export default function TopMarquee() {
     return (
         <div
             data-testid="top-marquee"
-            className="border-b border-white/10 bg-navy-900 text-white"
+            className="border-b border-white/10 bg-primary text-white"
             role="region"
             aria-label={t('nav.marquee.label')}
         >

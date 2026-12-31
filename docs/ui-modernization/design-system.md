@@ -1,6 +1,6 @@
 # Eastshan admin design system
 
-Phase 1 tokens for the admin at `/mongla/admin`. Public pages keep the existing `:root` palette (`navy`, `gold`, and the original surface tokens). Do not point public components at `admin-*` classes.
+Tokens for the admin at `/mongla/admin` and the public site. Public pages use the `:root` palette (`navy`, `gold`, and the shared primary/surface tokens). Do not point public components at `admin-*` classes.
 
 Source files:
 
@@ -17,8 +17,8 @@ Values are stored as `R G B` channels so Tailwind can add opacity (`bg-primary/3
 
 | Token | Hex | Tailwind |
 | --- | --- | --- |
-| Primary | `#173236` | `bg-primary`, `text-primary`, `border-primary` |
-| Primary hover | `#21474C` | `hover:bg-primary-hover` |
+| Primary | `#003366` | `bg-primary`, `text-primary`, `border-primary` |
+| Primary hover | `#002244` | `hover:bg-primary-hover` |
 | Text on primary | `#FFFFFF` | `text-on-primary` |
 | Page background | `#F5F7F8` | `bg-bg` |
 | Card | `#FFFFFF` | `bg-surface` |
@@ -31,13 +31,13 @@ Values are stored as `R G B` channels so Tailwind can add opacity (`bg-primary/3
 | Danger | `#DC4545` | `text-danger`, `bg-danger` |
 | Danger hover | `#C33B3B` | `hover:bg-danger-hover` |
 | Info | `#3978D5` | `text-info` |
-| Focus | `#173236` | `outline-focus`, `ring-focus` |
-| Sidebar | `#173236` | `bg-sidebar` |
+| Focus | `#003366` | `outline-focus`, `ring-focus` |
+| Sidebar | `#003366` | `bg-sidebar` |
 | Sidebar icon/label | `#BAC9C9` | `text-sidebar-muted` |
 
 ### Dark (`html.admin-theme.dark`)
 
-Same names, tuned so text and buttons stay readable on dark surfaces. The sidebar stays in the `#173236` family (`#0A1213`) instead of the old navy palette.
+Same names, tuned so text and buttons stay readable on dark surfaces. The sidebar uses the darker `#00264D` blue.
 
 | Token | Hex |
 | --- | --- |
@@ -47,10 +47,10 @@ Same names, tuned so text and buttons stay readable on dark surfaces. The sideba
 | Border | `#2C3C3E` |
 | Primary text | `#F4F7F7` |
 | Secondary text | `#9FB0B0` |
-| Primary button | `#2A6A72` |
-| Primary hover | `#348088` |
-| Focus | `#7EB8BE` |
-| Sidebar | `#0A1213` |
+| Primary button | `#336699` |
+| Primary hover | `#264C73` |
+| Focus | `#336699` |
+| Sidebar | `#00264D` |
 | Success | `#3CBB84` |
 | Warning | `#E8A84A` |
 | Danger | `#E56B6B` |
@@ -127,7 +127,7 @@ Tailwind defaults. Do not add or rename them.
 - Hover: primary buttons move to `primary-hover`. Secondary buttons and rows move to `surface-muted`. Danger buttons move to `danger-hover`.
 - Disabled: `opacity-60` and `cursor-not-allowed`. Do not change the label to a fake success state.
 - Pressed navigation in the sidebar: `bg-white/15` on the sidebar color, white text.
-- Native checkboxes and datetime fields use `accent-color` from the admin theme (`#173236` in light, `#7EB8BE` in dark).
+- Native checkboxes and datetime fields use `accent-color` from the admin theme (`#003366` in light, `#336699` in dark).
 
 ## Motion
 

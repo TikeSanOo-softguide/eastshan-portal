@@ -8,7 +8,7 @@ export default function GuestLayout({ children }) {
 
     return (
         <div className="flex min-h-screen flex-col bg-gray-100">
-            <header className="bg-navy-900 text-white">
+            <header className="bg-primary text-white">
                 <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-end px-4 sm:px-6">
                     <LanguageSwitcher tone="inverse" />
                 </div>

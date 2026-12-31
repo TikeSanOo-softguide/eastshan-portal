@@ -56,7 +56,7 @@ export default function FeaturedCard({ card, index }) {
                 <Link
                     href={localizedHref(locale, card.href)}
                     className={cx(
-                        'group relative block h-full min-h-[18rem] overflow-hidden bg-navy-900 text-white',
+                        'group relative block h-full min-h-[18rem] overflow-hidden bg-primary text-white',
                         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                     )}
                     onMouseEnter={play}
